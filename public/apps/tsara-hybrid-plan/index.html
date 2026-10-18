@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hybrid Athlete Protocol | Run First, Upper Lift</title>
+  <title>Hybrid Athlete Protocol | Sunday Full Rest</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Phosphor Icons -->
@@ -35,12 +35,16 @@
       </div>
       <div>
         <span class="font-heading font-bold text-lg tracking-wider text-white">HYBRID<span class="text-brand-magenta text-glow">PROTOCOL</span></span>
-        <span class="hidden sm:inline-block ml-2 text-xs uppercase tracking-widest px-2 py-0.5 rounded-full bg-brand-magenta/10 border border-brand-magenta/30 text-brand-magentaLight">7-Day Matrix</span>
+        <span class="hidden sm:inline-block ml-2 text-xs uppercase tracking-widest px-2 py-0.5 rounded-full bg-brand-magenta/10 border border-brand-magenta/30 text-brand-magentaLight">Sunday Full Rest</span>
       </div>
     </div>
 
     <!-- Quick Actions / Tracker Status -->
     <div class="flex items-center gap-3">
+      <a href="/apps/tsara-hybrid-plan/periodization.html" class="hidden sm:flex items-center gap-1.5 text-xs font-medium px-3.5 py-1.5 rounded-lg bg-brand-card border border-brand-border text-gray-300 hover:border-brand-magenta hover:text-white transition">
+        <i class="ph ph-chart-line-up"></i>
+        <span>Monthly Periodization</span>
+      </a>
       <div id="completionBadge" class="text-xs font-mono px-3 py-1.5 rounded-lg bg-brand-surface border border-brand-border text-gray-300 flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-brand-magenta animate-pulse"></span>
         <span>Completed: <span id="completedCount" class="text-brand-magenta font-bold">0</span>/7 Days</span>
@@ -59,11 +63,11 @@
     </div>
 
     <h1 class="font-heading text-4xl sm:text-6xl font-extrabold tracking-tight text-white uppercase leading-tight mb-5">
-      The <span class="text-brand-magenta text-glow">Run-First</span> Hybrid Blueprint
+      The <span class="text-brand-magenta text-glow">Sunday Full Rest</span> Blueprint
     </h1>
 
     <p class="max-w-3xl mx-auto text-base sm:text-lg text-gray-300 font-light leading-relaxed mb-8">
-      Running prior to upper body work keeps your legs entirely fresh for quality aerobic volume, while leaving your pressing and pulling capacity largely intact (since upper musculature isn't involved in running mechanics).
+      Shifting the easy run from Sunday to Saturday frees up Thursday and Sunday as two dedicated, 100% off-feet recovery days, while keeping strength work spread cleanly around your key running sessions.
     </p>
 
     <!-- Quick Meta Metrics -->
@@ -73,12 +77,12 @@
         <div class="text-base font-heading font-bold text-white mt-1">7 Full Days</div>
       </div>
       <div class="p-3.5 rounded-xl bg-brand-card/90 border border-brand-border hover:border-brand-magenta/40 transition">
-        <div class="text-xs font-mono text-gray-400 uppercase">Run-First Sessions</div>
-        <div class="text-base font-heading font-bold text-brand-magenta mt-1">Tue & Thu</div>
+        <div class="text-xs font-mono text-gray-400 uppercase">Full Rest Days</div>
+        <div class="text-base font-heading font-bold text-brand-magenta mt-1">Thu & Sun</div>
       </div>
       <div class="p-3.5 rounded-xl bg-brand-card/90 border border-brand-border hover:border-brand-magenta/40 transition">
-        <div class="text-xs font-mono text-gray-400 uppercase">Lower Heavy Lifts</div>
-        <div class="text-base font-heading font-bold text-white mt-1">Mon & Wed</div>
+        <div class="text-xs font-mono text-gray-400 uppercase">Strength Days</div>
+        <div class="text-base font-heading font-bold text-white mt-1">Mon, Wed & Sat</div>
       </div>
       <div class="p-3.5 rounded-xl bg-brand-card/90 border border-brand-border hover:border-brand-magenta/40 transition">
         <div class="text-xs font-mono text-gray-400 uppercase">Endurance Anchor</div>
@@ -104,14 +108,14 @@
           <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border group-hover:border-brand-magenta flex items-center justify-center text-brand-magenta mb-4 transition">
             <i class="ph-bold ph-sneaker-move text-xl"></i>
           </div>
-          <span class="text-xs font-mono uppercase tracking-wider text-brand-magenta font-semibold">Tuesdays & Thursdays</span>
-          <h3 class="font-heading text-xl font-bold text-white mt-1 mb-2">Run-First Architecture</h3>
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-magenta font-semibold">Tuesday & Friday</span>
+          <h3 class="font-heading text-xl font-bold text-white mt-1 mb-2">Pure Running Days</h3>
           <p class="text-gray-300 text-sm leading-relaxed">
-            Scheduled on Tuesday and Thursday, immediately followed by upper-body strength. Running first keeps legs primed without draining upper pressing and pulling strength.
+            Tuesday's speed/tempo work and Friday's long run both run solo with zero lifting attached, so your legs get full focus for pace and endurance without strength fatigue in the mix.
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center text-xs text-brand-magentaLight font-medium">
-          <i class="ph ph-check-circle mr-1.5"></i> Zero interference on upper power
+          <i class="ph ph-check-circle mr-1.5"></i> Zero lifting interference on key runs
         </div>
       </div>
 
@@ -122,14 +126,14 @@
           <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border group-hover:border-brand-magenta flex items-center justify-center text-brand-magenta mb-4 transition">
             <i class="ph-bold ph-barbell text-xl"></i>
           </div>
-          <span class="text-xs font-mono uppercase tracking-wider text-brand-magenta font-semibold">Mondays & Wednesdays</span>
-          <h3 class="font-heading text-xl font-bold text-white mt-1 mb-2">Lower Power Realignment</h3>
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-magenta font-semibold">Monday, Wednesday & Saturday</span>
+          <h3 class="font-heading text-xl font-bold text-white mt-1 mb-2">Three-Day Strength Split</h3>
           <p class="text-gray-300 text-sm leading-relaxed">
-            Heavy squats on Monday and deadlifts moved to Wednesday. Deadlifting fresh mid-week shields your posterior chain and eliminates pre-weekend fatigue.
+            Lower body on Monday, upper body paired with Wednesday's easy run, and a full-body anchor on Saturday paired with the shifted easy run. Strength stays spread, never stacked right before hard runs.
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center text-xs text-brand-magentaLight font-medium">
-          <i class="ph ph-shield-check mr-1.5"></i> Mid-week spine protection
+          <i class="ph ph-shield-check mr-1.5"></i> Strength never collides with speed or long run days
         </div>
       </div>
 
@@ -140,14 +144,14 @@
           <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border group-hover:border-brand-magenta flex items-center justify-center text-brand-magenta mb-4 transition">
             <i class="ph-bold ph-heartbeat text-xl"></i>
           </div>
-          <span class="text-xs font-mono uppercase tracking-wider text-brand-magenta font-semibold">Fridays</span>
-          <h3 class="font-heading text-xl font-bold text-white mt-1 mb-2">Friday Long Run Freedom</h3>
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-magenta font-semibold">Thursday & Sunday</span>
+          <h3 class="font-heading text-xl font-bold text-white mt-1 mb-2">Two Full Rest Days</h3>
           <p class="text-gray-300 text-sm leading-relaxed">
-            Legs are completely free to tackle endurance volume without dreading heavy deadlifts the next morning, followed by weekend active recovery and total rest.
+            Moving the easy run from Sunday to Saturday creates a true midweek recharge before the long run, plus a complete weekend reset — no structured running or lifting on either day.
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center text-xs text-brand-magentaLight font-medium">
-          <i class="ph ph-clock-counter-clockwise mr-1.5"></i> Clean weekend recovery ramp
+          <i class="ph ph-clock-counter-clockwise mr-1.5"></i> Full nervous system recovery, twice a week
         </div>
       </div>
     </div>
@@ -169,9 +173,10 @@
       <!-- Filter Buttons -->
       <div class="flex flex-wrap items-center gap-2">
         <button onclick="filterDays('all')" id="filter-all" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-brand-magenta text-white transition">All 7 Days</button>
-        <button onclick="filterDays('lift')" id="filter-lift" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-brand-card border border-brand-border text-gray-300 hover:border-brand-magenta transition">Heavy Lifting</button>
+        <button onclick="filterDays('lift')" id="filter-lift" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-brand-card border border-brand-border text-gray-300 hover:border-brand-magenta transition">Lifting Only</button>
+        <button onclick="filterDays('run')" id="filter-run" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-brand-card border border-brand-border text-gray-300 hover:border-brand-magenta transition">Running Only</button>
         <button onclick="filterDays('hybrid')" id="filter-hybrid" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-brand-card border border-brand-border text-gray-300 hover:border-brand-magenta transition">Run + Lift</button>
-        <button onclick="filterDays('recovery')" id="filter-recovery" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-brand-card border border-brand-border text-gray-300 hover:border-brand-magenta transition">Rest & Base</button>
+        <button onclick="filterDays('recovery')" id="filter-recovery" class="filter-btn text-xs font-medium px-3.5 py-1.5 rounded-lg bg-brand-card border border-brand-border text-gray-300 hover:border-brand-magenta transition">Full Rest</button>
       </div>
     </div>
 
@@ -187,41 +192,57 @@
               <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Monday</h3>
             </div>
             <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-surface border border-brand-magenta/40 text-brand-magentaLight">
-              Lower Power
+              Lower Body
             </span>
           </div>
 
           <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
             <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
-            <span class="text-sm font-semibold text-white">Heavy Squat + Lower Power</span>
+            <span class="text-sm font-semibold text-white">Day 1: Lower Body — Deadlift, Posterior Chain & Balance</span>
           </div>
 
           <div class="p-2.5 rounded-lg bg-brand-black/50 border border-brand-border/60 mb-4 text-xs text-gray-400">
-            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Unchanged. Maximally fresh after Sunday rest.
+            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Keeps heavy deadlifting and leg lifting well ahead of Friday's Long Run.
           </div>
 
           <div class="space-y-3.5 text-sm">
             <div class="flex items-start gap-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
               <div>
-                <strong class="text-white block font-medium">Primary:</strong>
-                <span class="text-gray-300">Back Squat (3–4 sets × 3–5 reps, RPE 8)</span>
+                <strong class="text-white block font-medium">Conventional / Sumo Deadlift:</strong>
+                <span class="text-gray-300">3–4 sets × 3–5 reps, RPE 8</span>
               </div>
             </div>
 
             <div class="flex items-start gap-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
               <div>
-                <strong class="text-white block font-medium">Secondary Quad:</strong>
-                <span class="text-gray-300">Bulgarian Split Squats or Front Squats (3 × 6–8 reps)</span>
+                <strong class="text-white block font-medium">Barbell Romanian Deadlift (RDL):</strong>
+                <span class="text-gray-300">3 sets × 6–8 reps (3-second slow descent)</span>
               </div>
             </div>
 
             <div class="flex items-start gap-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
               <div>
-                <strong class="text-white block font-medium">Accessories:</strong>
-                <span class="text-gray-300">Hamstring Curls, Calf Raises, Core Bracing</span>
+                <strong class="text-white block font-medium">Dumbbell Bulgarian Split Squat:</strong>
+                <span class="text-gray-300">3 sets × 8 reps/leg</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Standing or Seated Calf Raises:</strong>
+                <span class="text-gray-300">3 sets × 12 reps (1-second pause top & bottom)</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Hanging Leg Raises or Ab Wheel Rollouts:</strong>
+                <span class="text-gray-300">3 sets × 10–12 reps</span>
               </div>
             </div>
           </div>
@@ -230,7 +251,7 @@
         <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center justify-between">
           <div class="text-xs text-brand-magentaLight font-mono flex items-center gap-1.5">
             <i class="ph-bold ph-prohibit"></i>
-            <span>No running • Prioritize raw force</span>
+            <span>No running • Rest / Off</span>
           </div>
           <button onclick="toggleDay('mon')" class="check-toggle px-3 py-1 text-xs rounded-lg border border-brand-border hover:border-brand-magenta text-gray-300 transition flex items-center gap-1.5">
             <i class="ph ph-circle text-sm icon-state"></i>
@@ -240,7 +261,7 @@
       </article>
 
       <!-- TUESDAY -->
-      <article data-category="hybrid" id="day-tue" class="day-card group relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
+      <article data-category="run" id="day-tue" class="day-card group relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
             <div>
@@ -248,33 +269,23 @@
               <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Tuesday</h3>
             </div>
             <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-magenta/20 border border-brand-magenta text-brand-magentaLight">
-              Run + Push
+              Speed / Tempo
             </span>
           </div>
 
           <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
             <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
-            <span class="text-sm font-semibold text-white">Run First → Upper Push Focus</span>
+            <span class="text-sm font-semibold text-white">Speed / Tempo Run — No Lifting</span>
           </div>
 
           <div class="p-2.5 rounded-lg bg-brand-black/50 border border-brand-border/60 mb-4 text-xs text-gray-400">
-            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> 40 min strictly Zone 2. Keep it easy to prep for Wednesday.
+            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Fresh legs for pace work, no strength session attached.
           </div>
 
           <div class="space-y-3.5 text-sm">
             <div class="p-2.5 rounded-lg bg-brand-surface border border-brand-border/60">
-              <span class="text-xs font-mono text-brand-magenta font-semibold uppercase block mb-1">Part 1 (Run)</span>
-              <span class="text-gray-200">40–50 min Zone 2 Easy Run <span class="text-gray-400 text-xs block">(Aerobic base builder)</span></span>
-            </div>
-
-            <div class="p-2 rounded-lg bg-brand-black/60 border border-dashed border-brand-border/80 text-xs text-gray-300 flex items-center gap-2">
-              <i class="ph-bold ph-timer text-brand-magenta"></i>
-              <span>5–10 min transition (hydrate, light snack like a banana)</span>
-            </div>
-
-            <div class="p-2.5 rounded-lg bg-brand-surface border border-brand-border/60">
-              <span class="text-xs font-mono text-brand-magenta font-semibold uppercase block mb-1">Part 2 (Lift)</span>
-              <span class="text-gray-200 leading-snug">Flat Barbell Bench Press (4 × 5 reps) + Incline DB Press (3 × 8–10 reps) + Overhead DB Press (3 × 8 reps) + Triceps/Lateral Raises</span>
+              <span class="text-xs font-mono text-brand-magenta font-semibold uppercase block mb-1">Running Session</span>
+              <span class="text-gray-200">Speed / Tempo Run <span class="text-gray-400 text-xs block">(pace-focused, legs fully fresh)</span></span>
             </div>
           </div>
         </div>
@@ -282,7 +293,7 @@
         <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center justify-between">
           <div class="text-xs text-brand-magenta font-mono flex items-center gap-1.5">
             <i class="ph-bold ph-lightning"></i>
-            <span>Run First Session</span>
+            <span>Pure Running Day</span>
           </div>
           <button onclick="toggleDay('tue')" class="check-toggle px-3 py-1 text-xs rounded-lg border border-brand-border hover:border-brand-magenta text-gray-300 transition flex items-center gap-1.5">
             <i class="ph ph-circle text-sm icon-state"></i>
@@ -292,58 +303,44 @@
       </article>
 
       <!-- WEDNESDAY -->
-      <article data-category="lift" id="day-wed" class="day-card group relative bg-brand-card rounded-2xl border border-brand-border hover:border-brand-magenta/80 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+      <article data-category="hybrid" id="day-wed" class="day-card group relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
             <div>
               <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-magenta">Day 03</span>
               <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Wednesday</h3>
             </div>
-            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-surface border border-brand-magenta/40 text-brand-magentaLight">
-              Posterior
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-magenta/20 border border-brand-magenta text-brand-magentaLight">
+              Run + Upper
             </span>
           </div>
 
           <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
             <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
-            <span class="text-sm font-semibold text-white">Heavy Deadlift</span>
+            <span class="text-sm font-semibold text-white">Day 2: Upper Body + Midweek Easy Run</span>
           </div>
 
           <div class="p-2.5 rounded-lg bg-brand-black/50 border border-brand-border/60 mb-4 text-xs text-gray-400">
-            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Move Deadlifts to Wednesday. Deadlifting fresh mid-week protects your lower back.
+            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Lift before or after your easy run (keep 1–2 RIR). Focus: posture, upper-back support, hypertrophy.
           </div>
 
           <div class="space-y-3.5 text-sm">
-            <div class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
-              <div>
-                <strong class="text-white block font-medium">Primary:</strong>
-                <span class="text-gray-300">Conventional / Sumo Deadlift (3–4 sets × 3–5 reps, RPE 8)</span>
-              </div>
+            <div class="p-2.5 rounded-lg bg-brand-surface border border-brand-border/60">
+              <span class="text-xs font-mono text-brand-magenta font-semibold uppercase block mb-1">Running Session</span>
+              <span class="text-gray-200">Midweek Easy Run <span class="text-gray-400 text-xs block">(either side of the lift)</span></span>
             </div>
 
-            <div class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
-              <div>
-                <strong class="text-white block font-medium">Secondary:</strong>
-                <span class="text-gray-300">Romanian Deadlifts (RDLs) or Hip Thrusts (3 × 6–8 reps)</span>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-2.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
-              <div>
-                <strong class="text-white block font-medium">Accessories:</strong>
-                <span class="text-gray-300">Walking Lunges, Hanging Leg Raises</span>
-              </div>
+            <div class="p-2.5 rounded-lg bg-brand-surface border border-brand-border/60">
+              <span class="text-xs font-mono text-brand-magenta font-semibold uppercase block mb-1">Strength: Upper Body</span>
+              <span class="text-gray-200 leading-snug">Incline DB Bench Press (3×8–10) + Chest-Supported DB Row (3×8–10) + Standing Overhead DB Press (3×8–10) + Lat Pulldown / Neutral-Grip Pull-Ups (3×8–10) + Arms Superset: Bicep Curls + Tricep Rope Pushdowns (2×12 each)</span>
             </div>
           </div>
         </div>
 
         <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center justify-between">
-          <div class="text-xs text-brand-magentaLight font-mono flex items-center gap-1.5">
-            <i class="ph-bold ph-prohibit"></i>
-            <span>No running • Legs & back take full load</span>
+          <div class="text-xs text-brand-magenta font-mono flex items-center gap-1.5">
+            <i class="ph-bold ph-lightning"></i>
+            <span>Run + Lift Day</span>
           </div>
           <button onclick="toggleDay('wed')" class="check-toggle px-3 py-1 text-xs rounded-lg border border-brand-border hover:border-brand-magenta text-gray-300 transition flex items-center gap-1.5">
             <i class="ph ph-circle text-sm icon-state"></i>
@@ -353,49 +350,41 @@
       </article>
 
       <!-- THURSDAY -->
-      <article data-category="hybrid" id="day-thu" class="day-card group relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
+      <article data-category="recovery" id="day-thu" class="day-card group relative bg-brand-card rounded-2xl border border-brand-border hover:border-brand-magenta/80 transition-all duration-300 flex flex-col justify-between overflow-hidden">
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
             <div>
               <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-magenta">Day 04</span>
               <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Thursday</h3>
             </div>
-            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-magenta/20 border border-brand-magenta text-brand-magentaLight">
-              Run + Pull
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-surface border border-gray-700 text-gray-300">
+              Full Rest
             </span>
           </div>
 
           <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
             <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
-            <span class="text-sm font-semibold text-white">Run First → Upper Pull Focus</span>
+            <span class="text-sm font-semibold text-white">Full Rest</span>
           </div>
 
           <div class="p-2.5 rounded-lg bg-brand-black/50 border border-brand-border/60 mb-4 text-xs text-gray-400">
-            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> 40 min strictly Zone 2 + Upper Pull volume.
+            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Midweek recharge before your long run.
           </div>
 
-          <div class="space-y-3.5 text-sm">
-            <div class="p-2.5 rounded-lg bg-brand-surface border border-brand-border/60">
-              <span class="text-xs font-mono text-brand-magenta font-semibold uppercase block mb-1">Part 1 (Run)</span>
-              <span class="text-gray-200">40–45 min Zone 2 Easy Run <span class="text-gray-400 text-xs block">(or easy conversational intervals)</span></span>
-            </div>
-
-            <div class="p-2 rounded-lg bg-brand-black/60 border border-dashed border-brand-border/80 text-xs text-gray-300 flex items-center gap-2">
-              <i class="ph-bold ph-timer text-brand-magenta"></i>
-              <span>5–10 min transition</span>
-            </div>
-
-            <div class="p-2.5 rounded-lg bg-brand-surface border border-brand-border/60">
-              <span class="text-xs font-mono text-brand-magenta font-semibold uppercase block mb-1">Part 2 (Lift)</span>
-              <span class="text-gray-200 leading-snug">Weighted Pull-Ups / Lat Pulldowns (4 × 5–8 reps) + Barbell or Chest-Supported Rows (4 × 8 reps) + Rear Delt Flyes + Biceps</span>
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <p class="text-gray-200">
+                Zero structured lifting or running. Hydrate, eat well, prioritize sleep.
+              </p>
             </div>
           </div>
         </div>
 
         <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center justify-between">
-          <div class="text-xs text-brand-magenta font-mono flex items-center gap-1.5">
-            <i class="ph-bold ph-lightning"></i>
-            <span>Run First Session</span>
+          <div class="text-xs text-gray-400 font-mono flex items-center gap-1.5">
+            <i class="ph-bold ph-moon-stars"></i>
+            <span>Full Rest / Off</span>
           </div>
           <button onclick="toggleDay('thu')" class="check-toggle px-3 py-1 text-xs rounded-lg border border-brand-border hover:border-brand-magenta text-gray-300 transition flex items-center gap-1.5">
             <i class="ph ph-circle text-sm icon-state"></i>
@@ -405,7 +394,7 @@
       </article>
 
       <!-- FRIDAY -->
-      <article data-category="recovery" id="day-fri" class="day-card group relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
+      <article data-category="run" id="day-fri" class="day-card group relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
             <div>
@@ -413,27 +402,23 @@
               <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Friday</h3>
             </div>
             <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-magenta/15 border border-brand-magenta/40 text-brand-magentaLight">
-              Endurance
+              Long Run
             </span>
           </div>
 
           <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
             <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
-            <span class="text-sm font-semibold text-white">Long Run (Z2 with Z3 block)</span>
+            <span class="text-sm font-semibold text-white">Long Run — No Lifting</span>
           </div>
 
           <div class="p-2.5 rounded-lg bg-brand-black/50 border border-brand-border/60 mb-4 text-xs text-gray-400">
-            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Now your legs are free to run without dreading heavy deadlifts the next morning.
+            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Full focus on endurance and pacing.
           </div>
 
           <div class="space-y-4 text-sm">
             <div class="p-3 rounded-lg bg-brand-surface border border-brand-border">
-              <span class="text-xs font-mono text-brand-magenta block mb-1 font-semibold">Volume Goal</span>
-              <p class="text-white font-medium">60–80 min Zone 2 with Z3 tempo block (LSD)</p>
-            </div>
-            <div class="text-xs text-gray-300 leading-relaxed">
-              <i class="ph-bold ph-heart text-brand-magenta mr-1"></i>
-              Pure low-intensity cardiovascular volume. Keep heart rate strictly in base zone.
+              <span class="text-xs font-mono text-brand-magenta block mb-1 font-semibold">Running Session</span>
+              <p class="text-white font-medium">Long Run — endurance and pacing focus</p>
             </div>
           </div>
         </div>
@@ -441,7 +426,7 @@
         <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center justify-between">
           <div class="text-xs text-brand-magentaLight font-mono flex items-center gap-1.5">
             <i class="ph-bold ph-path"></i>
-            <span>Pure Base Aerobic</span>
+            <span>Pure Running Day</span>
           </div>
           <button onclick="toggleDay('fri')" class="check-toggle px-3 py-1 text-xs rounded-lg border border-brand-border hover:border-brand-magenta text-gray-300 transition flex items-center gap-1.5">
             <i class="ph ph-circle text-sm icon-state"></i>
@@ -451,45 +436,79 @@
       </article>
 
       <!-- SATURDAY -->
-      <article data-category="recovery" id="day-sat" class="day-card group relative bg-brand-card rounded-2xl border border-brand-border hover:border-brand-magenta/80 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+      <article data-category="hybrid" id="day-sat" class="day-card group relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
         <div class="p-6">
           <div class="flex items-start justify-between mb-4">
             <div>
               <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-magenta">Day 06</span>
               <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Saturday</h3>
             </div>
-            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-surface border border-gray-700 text-gray-300">
-              Recovery
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-magenta/20 border border-brand-magenta text-brand-magentaLight">
+              Run + Full Body
             </span>
           </div>
 
           <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
             <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
-            <span class="text-sm font-semibold text-white">Active Recovery / Rest or Lighter Accessories</span>
+            <span class="text-sm font-semibold text-white">Day 3: Full Body Anchor + Easy Run (moved from Sun)</span>
           </div>
 
           <div class="p-2.5 rounded-lg bg-brand-black/50 border border-brand-border/60 mb-4 text-xs text-gray-400">
-            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> 30–45 min easy mobility, walk, or light upper-body arm/core pump.
+            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Because Friday was your Long Run, these leg movements stay lighter and hinge-focused to promote blood flow without adding soreness before Sunday's rest day. Run in the cool morning; take a 3–4 hr break before lifting (or lift in the late afternoon/evening).
           </div>
 
-          <div class="space-y-4 text-sm">
+          <div class="space-y-3.5 text-sm">
+            <div class="p-2.5 rounded-lg bg-brand-surface border border-brand-border/60">
+              <span class="text-xs font-mono text-brand-magenta font-semibold uppercase block mb-1">Running Session</span>
+              <span class="text-gray-200">Easy Run (shake-out, morning)</span>
+            </div>
+
             <div class="flex items-start gap-2.5">
               <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
-              <p class="text-gray-200">
-                30–45 min light walk, mobility routine, or light pump work.
-              </p>
+              <div>
+                <strong class="text-white block font-medium">Goblet Squat:</strong>
+                <span class="text-gray-300">3 sets × 8–10 reps (depth & torso posture focus)</span>
+              </div>
             </div>
-            <div class="p-3 rounded-lg bg-brand-surface/60 border border-brand-border/60 text-xs text-gray-400 leading-relaxed">
-              <i class="ph ph-sparkle text-brand-magenta mr-1"></i>
-              Keeps nervous system fresh before the second training block.
+
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Single-Leg DB Romanian Deadlift:</strong>
+                <span class="text-gray-300">3 sets × 8 reps/side</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Push-Ups or Dips:</strong>
+                <span class="text-gray-300">3 sets × 10–12 reps</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Single-Arm DB Row:</strong>
+                <span class="text-gray-300">3 sets × 10 reps/side</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Pallof Press:</strong>
+                <span class="text-gray-300">3 sets × 12 reps/side</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center justify-between">
-          <div class="text-xs text-gray-400 font-mono flex items-center gap-1.5">
-            <i class="ph-bold ph-bed"></i>
-            <span>Active Rest / Mobility</span>
+          <div class="text-xs text-brand-magenta font-mono flex items-center gap-1.5">
+            <i class="ph-bold ph-lightning"></i>
+            <span>Double Session Day</span>
           </div>
           <button onclick="toggleDay('sat')" class="check-toggle px-3 py-1 text-xs rounded-lg border border-brand-border hover:border-brand-magenta text-gray-300 transition flex items-center gap-1.5">
             <i class="ph ph-circle text-sm icon-state"></i>
@@ -507,7 +526,7 @@
               <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Sunday</h3>
             </div>
             <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-surface border border-gray-700 text-gray-300">
-              Complete Rest
+              Full Rest
             </span>
           </div>
 
@@ -520,7 +539,7 @@
             <div class="p-4 rounded-xl bg-brand-surface border border-brand-border flex flex-col justify-center">
               <span class="text-xs font-mono text-brand-magenta block mb-1">Strategic Adjustment & Recovery</span>
               <p class="text-sm text-gray-300">
-                Recharges quads and nervous system for Monday squats. Eat at maintenance, prioritize hydration and sleep.
+                Complete recovery after Saturday's double session. Eat well, hydrate, and sleep before Monday's lower body day.
               </p>
             </div>
           </div>
@@ -546,7 +565,7 @@
     <div class="flex items-center gap-3 mb-8">
       <div class="h-6 w-1.5 bg-brand-magenta rounded-full shadow-neon"></div>
       <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-wide uppercase text-white">
-        Key Execution Rules for <span class="text-brand-magenta text-glow">"Run First, Then Upper"</span>
+        Key Execution Rules for <span class="text-brand-magenta text-glow">"Sunday Full Rest"</span>
       </h2>
     </div>
 
@@ -562,14 +581,14 @@
             <i class="ph-bold ph-shield-warning text-xl text-brand-magentaLight"></i>
           </div>
           <h3 class="font-heading text-lg font-bold text-white mb-3">
-            Keep Upper-Body Form Strict After the Run
+            Keep Wednesday's Lift-Run Pairing Flexible
           </h3>
           <p class="text-sm text-gray-300 leading-relaxed">
-            Running elevates core body temperature and taxes your cardiovascular system. When setting up for your heavy bench presses or overhead presses, take an extra minute of rest before your first working set so your breathing is fully settled.
+            You can lift before or after your Wednesday easy run — whichever fits your day — but keep 1–2 reps in reserve (RIR) on every set so the midweek session doesn't bleed into Thursday's full rest day.
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-brand-border text-xs text-gray-400 font-mono">
-          <span class="text-brand-magenta">Tip:</span> Heart rate below 110 BPM before Set 1
+          <span class="text-brand-magenta">Tip:</span> Stay at 1–2 RIR, not failure
         </div>
       </div>
 
@@ -583,14 +602,14 @@
             <i class="ph-bold ph-drop text-xl text-brand-magentaLight"></i>
           </div>
           <h3 class="font-heading text-lg font-bold text-white mb-3">
-            Transition Fueling Protocol
+            Space Out Saturday's Double Session
           </h3>
           <p class="text-sm text-gray-300 leading-relaxed">
-            Have 20–30 grams of fast-digesting carbohydrates (such as an energy chew, dates, or a sports drink) between the run and the upper-body lift to restock circulating blood glucose.
+            Run your Saturday Easy Run in the cool morning, then take at least a 3–4 hour break before your Full Body Anchor lift — or push the lift to late afternoon or evening — so you head into Sunday with zero training stress left on the calendar.
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-brand-border text-xs text-gray-400 font-mono">
-          <span class="text-brand-magenta">Fuel:</span> 20–30g Rapid-Carbs + Electrolytes
+          <span class="text-brand-magenta">Gap:</span> 3–4 hrs between run and lift
         </div>
       </div>
 
@@ -604,14 +623,14 @@
             <i class="ph-bold ph-person-simple text-xl text-brand-magentaLight"></i>
           </div>
           <h3 class="font-heading text-lg font-bold text-white mb-3">
-            Protect Lower Back on Upper Pull Days
+            Keep Saturday's Legs Light and Hinge-Focused
           </h3>
           <p class="text-sm text-gray-300 leading-relaxed">
-            Because your core and spinal stabilizers work to keep your posture upright during the run, opt for chest-supported rows rather than unsupported bent-over barbell rows on Thursday if your lower back feels tired.
+            Since Friday was your Long Run, favor the Goblet Squat and Single-Leg DB Romanian Deadlift over heavier loading on Saturday — these promote blood flow and recovery without adding soreness before Sunday's full rest.
           </p>
         </div>
         <div class="mt-4 pt-3 border-t border-brand-border text-xs text-gray-400 font-mono">
-          <span class="text-brand-magenta">Adjustment:</span> Chest-Supported Row alternative
+          <span class="text-brand-magenta">Adjustment:</span> Moderate load, controlled tempo
         </div>
       </div>
 
@@ -623,7 +642,7 @@
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-mono">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-brand-magenta"></span>
-        <span class="text-gray-300 font-medium">RUN FIRST // UPPER LIFT PROTOCOL</span>
+        <span class="text-gray-300 font-medium">SUNDAY FULL REST PROTOCOL</span>
       </div>
       <div>Designed for hybrid athletic performance & structural longevity</div>
       <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-brand-magenta hover:underline flex items-center gap-1">

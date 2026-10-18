@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Periodization | Hybrid Protocol</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/apps/tsara-hybrid-plan/css/style.css">
+  <script src="/apps/tsara-hybrid-plan/js/tailwind-config.js"></script>
+</head>
+<body class="selection:bg-brand-magenta selection:text-white antialiased custom-scrollbar">
+
+  <!-- Background Ambient Glow Accents -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-magenta/15 rounded-full blur-[130px]"></div>
+    <div class="absolute top-1/2 -right-40 w-[500px] h-[500px] bg-brand-magenta/10 rounded-full blur-[150px]"></div>
+    <div class="absolute bottom-10 left-1/3 w-80 h-80 bg-brand-magentaGlow/10 rounded-full blur-[120px]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(#ff007f_1px,transparent_1px)] [background-size:32px_32px] opacity-[0.06]"></div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="relative z-20 border-b border-brand-border bg-brand-black/90 backdrop-blur-md sticky top-0 px-4 sm:px-8 py-3.5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-brand-card border border-brand-magenta/60 flex items-center justify-center text-brand-magenta shadow-neon">
+        <i class="ph-bold ph-barbell text-xl"></i>
+      </div>
+      <div>
+        <span class="font-heading font-bold text-lg tracking-wider text-white">HYBRID<span class="text-brand-magenta text-glow">PROTOCOL</span></span>
+        <span class="hidden sm:inline-block ml-2 text-xs uppercase tracking-widest px-2 py-0.5 rounded-full bg-brand-magenta/10 border border-brand-magenta/30 text-brand-magentaLight">Monthly Periodization</span>
+      </div>
+    </div>
+
+    <a href="/apps/tsara-hybrid-plan/index.html" class="text-xs font-medium px-3.5 py-1.5 rounded-lg bg-brand-card border border-brand-border text-gray-300 hover:border-brand-magenta hover:text-white transition flex items-center gap-1.5">
+      <i class="ph ph-arrow-left"></i>
+      <span>Weekly Schedule</span>
+    </a>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-10 text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-magenta/10 border border-brand-magenta/40 text-brand-magenta text-xs font-medium tracking-wide mb-6">
+      <i class="ph-fill ph-chart-line-up text-sm"></i>
+      <span>4-Week Mesocycle Progression</span>
+    </div>
+
+    <h1 class="font-heading text-4xl sm:text-6xl font-extrabold tracking-tight text-white uppercase leading-tight mb-5">
+      Monthly <span class="text-brand-magenta text-glow">Periodization</span>
+    </h1>
+
+    <p class="max-w-3xl mx-auto text-base sm:text-lg text-gray-300 font-light leading-relaxed mb-8">
+      A 4-week block built on top of the Sunday Full Rest weekly structure — three weeks of progressive overload followed by a planned deload to absorb fatigue from both lifting and running before the next block starts heavier.
+    </p>
+
+    <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-2">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border text-gray-400 text-xs font-mono">
+        <i class="ph ph-info"></i>
+        <span>Deadlift 1RM: <span class="text-brand-magentaLight font-semibold">110kg</span></span>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-brand-border text-gray-400 text-xs font-mono">
+        <i class="ph ph-info"></i>
+        <span>Bench Press 1RM: <span class="text-brand-magentaLight font-semibold">50kg</span></span>
+      </div>
+    </div>
+
+    <!-- Quick Meta Metrics -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+      <div class="p-3.5 rounded-xl bg-brand-card/90 border border-brand-border hover:border-brand-magenta/40 transition">
+        <div class="text-xs font-mono text-gray-400 uppercase">Block Length</div>
+        <div class="text-base font-heading font-bold text-white mt-1">4 Weeks</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-brand-card/90 border border-brand-border hover:border-brand-magenta/40 transition">
+        <div class="text-xs font-mono text-gray-400 uppercase">Overload Weeks</div>
+        <div class="text-base font-heading font-bold text-brand-magenta mt-1">1, 2 & 3</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-brand-card/90 border border-brand-border hover:border-brand-magenta/40 transition">
+        <div class="text-xs font-mono text-gray-400 uppercase">Deload Week</div>
+        <div class="text-base font-heading font-bold text-white mt-1">Week 4</div>
+      </div>
+      <div class="p-3.5 rounded-xl bg-brand-card/90 border border-brand-border hover:border-brand-magenta/40 transition">
+        <div class="text-xs font-mono text-gray-400 uppercase">Progression Model</div>
+        <div class="text-base font-heading font-bold text-brand-magenta mt-1">Double Progression</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: The Logic -->
+  <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="h-6 w-1.5 bg-brand-magenta rounded-full shadow-neon"></div>
+      <h2 class="font-heading text-2xl font-bold tracking-wide uppercase text-white">
+        The Logic
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="group relative rounded-2xl bg-brand-card border border-brand-border p-6 hover:border-brand-magenta transition-all duration-300 hover:shadow-neon flex flex-col justify-between">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-brand-magenta/5 rounded-bl-full pointer-events-none group-hover:bg-brand-magenta/10 transition"></div>
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border group-hover:border-brand-magenta flex items-center justify-center text-brand-magenta mb-4 transition">
+            <i class="ph-bold ph-trend-up text-xl"></i>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-magenta font-semibold">Weeks 1–3</span>
+          <h3 class="font-heading text-xl font-bold text-white mt-1 mb-2">Progressive Overload</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Reps climb first within the prescribed range at a fixed RPE; once the top of the rep range is hit at the target RPE, load goes up and reps reset to the bottom of the range.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center text-xs text-brand-magentaLight font-medium">
+          <i class="ph ph-check-circle mr-1.5"></i> Reps up, then load up, then repeat
+        </div>
+      </div>
+
+      <div class="group relative rounded-2xl bg-brand-card border border-brand-border p-6 hover:border-brand-magenta transition-all duration-300 hover:shadow-neon flex flex-col justify-between">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-brand-magenta/5 rounded-bl-full pointer-events-none group-hover:bg-brand-magenta/10 transition"></div>
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border group-hover:border-brand-magenta flex items-center justify-center text-brand-magenta mb-4 transition">
+            <i class="ph-bold ph-gauge text-xl"></i>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-magenta font-semibold">Running Load</span>
+          <h3 class="font-heading text-xl font-bold text-white mt-1 mb-2">Rising in Parallel</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Tuesday speed/tempo intensity and Friday's long run distance scale up alongside lifting volume across weeks 1–3, so both systems peak together right before the deload.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center text-xs text-brand-magentaLight font-medium">
+          <i class="ph ph-shield-check mr-1.5"></i> Strength and endurance load rise together
+        </div>
+      </div>
+
+      <div class="group relative rounded-2xl bg-brand-card border border-brand-border p-6 hover:border-brand-magenta transition-all duration-300 hover:shadow-neon flex flex-col justify-between">
+        <div class="absolute top-0 right-0 w-24 h-24 bg-brand-magenta/5 rounded-bl-full pointer-events-none group-hover:bg-brand-magenta/10 transition"></div>
+        <div>
+          <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border group-hover:border-brand-magenta flex items-center justify-center text-brand-magenta mb-4 transition">
+            <i class="ph-bold ph-battery-charging text-xl"></i>
+          </div>
+          <span class="text-xs font-mono uppercase tracking-wider text-brand-magenta font-semibold">Week 4</span>
+          <h3 class="font-heading text-xl font-bold text-white mt-1 mb-2">Planned Deload</h3>
+          <p class="text-gray-300 text-sm leading-relaxed">
+            Lifting volume drops ~40% (fewer sets, same or lighter load) and running trades intensity/distance for easy mileage, so the Thursday and Sunday full-rest days do more of the recovery work that week.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-brand-border/60 flex items-center text-xs text-brand-magentaLight font-medium">
+          <i class="ph ph-clock-counter-clockwise mr-1.5"></i> Absorb fatigue, enter next block fresh
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Deadlift Warm-Up Protocol -->
+  <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="h-6 w-1.5 bg-brand-magenta rounded-full shadow-neon"></div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-wide uppercase text-white">
+        Deadlift Warm-Up Protocol
+      </h2>
+    </div>
+    <p class="text-sm text-gray-400 mb-6 max-w-3xl">
+      Ramp up to each week's top working set in 5 steps, always starting from a fixed <span class="text-brand-magentaLight font-semibold">60kg</span> (20kg bar + 20kg plates/side) — one easy, repeatable setup instead of recalculating a bar-only first set. Numbers below are built off this block's weekly Deadlift targets (110kg 1RM).
+    </p>
+
+    <div class="overflow-x-auto rounded-2xl border border-brand-border">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-brand-surface text-xs font-mono uppercase text-gray-400">
+          <tr>
+            <th class="px-4 py-3">Ramp Step</th>
+            <th class="px-4 py-3">Sets</th>
+            <th class="px-4 py-3 text-brand-magentaLight">Week 1 & 2 (95kg)</th>
+            <th class="px-4 py-3 text-brand-magentaLight">Week 3 (100kg)</th>
+            <th class="px-4 py-3 text-brand-magentaLight">Week 4 (90kg)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-brand-border bg-brand-card">
+          <tr>
+            <td class="px-4 py-3 text-white font-medium">1 — 60kg × 8</td>
+            <td class="px-4 py-3 text-gray-200">1</td>
+            <td class="px-4 py-3 text-gray-200">60kg</td>
+            <td class="px-4 py-3 text-gray-200">60kg</td>
+            <td class="px-4 py-3 text-gray-200">60kg</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 text-white font-medium">2 — × 5 reps</td>
+            <td class="px-4 py-3 text-gray-200">1</td>
+            <td class="px-4 py-3 text-gray-200">70kg</td>
+            <td class="px-4 py-3 text-gray-200">70kg</td>
+            <td class="px-4 py-3 text-gray-200">67.5kg</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 text-white font-medium">3 — × 3 reps</td>
+            <td class="px-4 py-3 text-gray-200">1</td>
+            <td class="px-4 py-3 text-gray-200">80kg</td>
+            <td class="px-4 py-3 text-gray-200">82.5kg</td>
+            <td class="px-4 py-3 text-gray-200">75kg</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 text-white font-medium">4 — × 2 reps</td>
+            <td class="px-4 py-3 text-gray-200">1</td>
+            <td class="px-4 py-3 text-gray-200">87.5kg</td>
+            <td class="px-4 py-3 text-gray-200">90kg</td>
+            <td class="px-4 py-3 text-gray-200">82.5kg</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 text-white font-medium">5 — × 1 rep</td>
+            <td class="px-4 py-3 text-gray-200">1</td>
+            <td class="px-4 py-3 text-brand-magentaLight font-semibold">92.5kg</td>
+            <td class="px-4 py-3 text-brand-magentaLight font-semibold">95kg</td>
+            <td class="px-4 py-3 text-brand-magentaLight font-semibold">85kg</td>
+          </tr>
+          <tr class="bg-brand-surface/60">
+            <td class="px-4 py-3 text-white font-bold">Work Sets</td>
+            <td class="px-4 py-3 text-white font-bold">3 / 3 / 4 / 2</td>
+            <td class="px-4 py-3 text-white font-bold">95kg</td>
+            <td class="px-4 py-3 text-white font-bold">100kg</td>
+            <td class="px-4 py-3 text-white font-bold">90kg</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-4 p-3.5 rounded-xl bg-brand-surface/70 border border-brand-border text-xs text-gray-400 flex items-start gap-2">
+      <i class="ph ph-info mt-0.5 text-brand-magentaLight"></i>
+      <span>Rest 60–90s between ramp-up sets, 2–3 min before your first work set. Round each step to the nearest plate you have (2.5kg per side = 5kg jumps).</span>
+    </div>
+    <div class="mt-2 p-3.5 rounded-xl bg-brand-surface/70 border border-brand-border text-xs text-gray-400 flex items-start gap-2">
+      <i class="ph ph-note mt-0.5 text-brand-magentaLight"></i>
+      <span><span class="text-white font-semibold">Note:</span> "3 / 3 / 4 / 2" in the Work Sets row reads as Week 1 / Week 2 / Week 3 / Week 4 — the number of work sets to do that week at the listed top weight (matches each week's card: 3×3, 3×4–5, 4×3, 2×3).</span>
+    </div>
+  </section>
+
+  <!-- Section 2b: Bench Press Warm-Up Protocol -->
+  <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-3">
+      <div class="h-6 w-1.5 bg-brand-magenta rounded-full shadow-neon"></div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-wide uppercase text-white">
+        Bench Press Warm-Up Protocol
+      </h2>
+    </div>
+    <p class="text-sm text-gray-400 mb-6 max-w-3xl">
+      Same idea as the Deadlift ramp, scaled down for a lighter top set — start from the <span class="text-brand-magentaLight font-semibold">empty 20kg bar</span> every time. Built off this block's weekly Bench Press targets (50kg 1RM).
+    </p>
+
+    <div class="overflow-x-auto rounded-2xl border border-brand-border">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-brand-surface text-xs font-mono uppercase text-gray-400">
+          <tr>
+            <th class="px-4 py-3">Ramp Step</th>
+            <th class="px-4 py-3">Sets</th>
+            <th class="px-4 py-3 text-brand-magentaLight">Week 1 & 2 (37.5kg)</th>
+            <th class="px-4 py-3 text-brand-magentaLight">Week 3 (40kg)</th>
+            <th class="px-4 py-3 text-brand-magentaLight">Week 4 (32.5kg)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-brand-border bg-brand-card">
+          <tr>
+            <td class="px-4 py-3 text-white font-medium">1 — 20kg (bar) × 8</td>
+            <td class="px-4 py-3 text-gray-200">1</td>
+            <td class="px-4 py-3 text-gray-200">20kg</td>
+            <td class="px-4 py-3 text-gray-200">20kg</td>
+            <td class="px-4 py-3 text-gray-200">20kg</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 text-white font-medium">2 — × 5 reps</td>
+            <td class="px-4 py-3 text-gray-200">1</td>
+            <td class="px-4 py-3 text-gray-200">30kg</td>
+            <td class="px-4 py-3 text-gray-200">30kg</td>
+            <td class="px-4 py-3 text-gray-200">27.5kg</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 text-white font-medium">3 — × 2 reps</td>
+            <td class="px-4 py-3 text-gray-200">1</td>
+            <td class="px-4 py-3 text-gray-200">32.5kg</td>
+            <td class="px-4 py-3 text-gray-200">35kg</td>
+            <td class="px-4 py-3 text-gray-200">30kg</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 text-white font-medium">4 — × 1 rep</td>
+            <td class="px-4 py-3 text-gray-200">1</td>
+            <td class="px-4 py-3 text-brand-magentaLight font-semibold">35kg</td>
+            <td class="px-4 py-3 text-brand-magentaLight font-semibold">37.5kg</td>
+            <td class="px-4 py-3 text-brand-magentaLight font-semibold">30kg</td>
+          </tr>
+          <tr class="bg-brand-surface/60">
+            <td class="px-4 py-3 text-white font-bold">Work Sets</td>
+            <td class="px-4 py-3 text-white font-bold">3 / 3 / 3 / 2</td>
+            <td class="px-4 py-3 text-white font-bold">37.5kg</td>
+            <td class="px-4 py-3 text-white font-bold">40kg</td>
+            <td class="px-4 py-3 text-white font-bold">32.5kg</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-4 p-3.5 rounded-xl bg-brand-surface/70 border border-brand-border text-xs text-gray-400 flex items-start gap-2">
+      <i class="ph ph-info mt-0.5 text-brand-magentaLight"></i>
+      <span>Rest 60–90s between ramp-up sets, 2 min before your first work set. Round each step to the nearest plate you have.</span>
+    </div>
+    <div class="mt-2 p-3.5 rounded-xl bg-brand-surface/70 border border-brand-border text-xs text-gray-400 flex items-start gap-2">
+      <i class="ph ph-note mt-0.5 text-brand-magentaLight"></i>
+      <span><span class="text-white font-semibold">Note:</span> "3 / 3 / 3 / 2" in the Work Sets row reads as Week 1 / Week 2 / Week 3 / Week 4 — the number of work sets to do that week at the listed top weight (matches each week's card: 3×8, 3×9–10, 3×8, 2×8).</span>
+    </div>
+  </section>
+
+  <!-- Section 3: 4-Week Block -->
+  <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-8">
+      <div class="h-6 w-1.5 bg-brand-magenta rounded-full shadow-neon"></div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-wide uppercase text-white">
+        The 4-Week Block
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- WEEK 1 -->
+      <article class="relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-magenta">Week 01</span>
+              <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Base</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-magenta/20 border border-brand-magenta text-brand-magentaLight">
+              RPE 7–8
+            </span>
+          </div>
+
+          <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
+            <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
+            <span class="text-sm font-semibold text-white">Re-establish working loads at the bottom of each rep range</span>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Lifting:</strong>
+                <span class="text-gray-300">Bottom of rep ranges on all main lifts. 3 sets/lift, no grinding reps.</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Example — Deadlift:</strong>
+                <span class="text-gray-300">3×3 @ RPE 7 → <span class="text-brand-magentaLight font-semibold">95kg</span> (~87% of 110kg 1RM)</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Example — Bench Press:</strong>
+                <span class="text-gray-300">3×8 @ RPE 7 → <span class="text-brand-magentaLight font-semibold">37.5kg</span> (~73% of 50kg 1RM)</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Running:</strong>
+                <span class="text-gray-300">Tempo pace comfortably hard; long run at baseline distance.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center text-xs text-brand-magentaLight font-mono gap-1.5">
+          <i class="ph-bold ph-flag"></i>
+          <span>Block Baseline — establish, don't chase numbers</span>
+        </div>
+      </article>
+
+      <!-- WEEK 2 -->
+      <article class="relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-magenta">Week 02</span>
+              <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Build</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-magenta/20 border border-brand-magenta text-brand-magentaLight">
+              RPE 8
+            </span>
+          </div>
+
+          <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
+            <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
+            <span class="text-sm font-semibold text-white">Add reps within range; hold Week 1 loads</span>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Lifting:</strong>
+                <span class="text-gray-300">+1–2 reps/set at same weight. Accessories move up a rep or two per set.</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Example — Deadlift:</strong>
+                <span class="text-gray-300">3×4–5 @ RPE 8 → <span class="text-brand-magentaLight font-semibold">95kg</span> (weight held, reps climb)</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Example — Bench Press:</strong>
+                <span class="text-gray-300">3×9–10 @ RPE 8 → <span class="text-brand-magentaLight font-semibold">37.5kg</span> (weight held, reps climb)</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Running:</strong>
+                <span class="text-gray-300">Tempo pace slightly faster or interval reps added; long run +10–15% distance.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center text-xs text-brand-magentaLight font-mono gap-1.5">
+          <i class="ph-bold ph-trend-up"></i>
+          <span>Volume climbs, load holds steady</span>
+        </div>
+      </article>
+
+      <!-- WEEK 3 -->
+      <article class="relative bg-brand-card rounded-2xl border border-brand-magenta/40 hover:border-brand-magenta transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-inner-glow">
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-magenta">Week 03</span>
+              <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Peak</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-magenta/20 border border-brand-magenta text-brand-magentaLight">
+              RPE 8–9
+            </span>
+          </div>
+
+          <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
+            <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
+            <span class="text-sm font-semibold text-white">Load increases on main lifts; highest weekly running volume</span>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Lifting:</strong>
+                <span class="text-gray-300">+2.5–5kg on main lifts, reps reset to bottom of range. Accessories hold Week 2 reps at a slightly heavier weight.</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Example — Deadlift:</strong>
+                <span class="text-gray-300">4×3 @ RPE 9 → <span class="text-brand-magentaLight font-semibold">100kg</span> (~91% of 110kg 1RM)</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Example — Bench Press:</strong>
+                <span class="text-gray-300">3×8 @ RPE 9 → <span class="text-brand-magentaLight font-semibold">40kg</span> (~79% of 50kg 1RM)</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Running:</strong>
+                <span class="text-gray-300">Hardest tempo/speed paces of the block; long run at block-peak distance.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center text-xs text-brand-magentaLight font-mono gap-1.5">
+          <i class="ph-bold ph-lightning"></i>
+          <span>Highest stress week — this is what the deload is for</span>
+        </div>
+      </article>
+
+      <!-- WEEK 4: DELOAD -->
+      <article class="relative bg-brand-card rounded-2xl border border-brand-border hover:border-brand-magenta/80 transition-all duration-300 flex flex-col justify-between overflow-hidden">
+        <div class="p-6">
+          <div class="flex items-start justify-between mb-4">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-widest text-brand-magenta">Week 04</span>
+              <h3 class="font-heading text-2xl font-bold text-white mt-0.5">Deload</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wider uppercase bg-brand-surface border border-gray-700 text-gray-300">
+              RPE 5–6
+            </span>
+          </div>
+
+          <div class="p-3 rounded-xl bg-brand-surface/70 border border-brand-border mb-3">
+            <span class="text-xs font-mono text-gray-400 block mb-1">Target Focus</span>
+            <span class="text-sm font-semibold text-white">Cut volume ~40%; let fatigue dissipate before the next block</span>
+          </div>
+
+          <div class="p-2.5 rounded-lg bg-brand-black/50 border border-brand-border/60 mb-4 text-xs text-gray-400">
+            <span class="text-brand-magenta font-semibold font-mono uppercase">Strategic Adjustment:</span> Thursday and Sunday's full-rest days stay fixed — the cut happens inside Monday, Wednesday and Saturday's sets, and on Tuesday/Friday's running intensity.
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Lifting:</strong>
+                <span class="text-gray-300">Drop to 2 sets/lift, below Week 1's weight. Accessories drop one full set each.</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Example — Deadlift:</strong>
+                <span class="text-gray-300">2×3 @ RPE 6 → <span class="text-brand-magentaLight font-semibold">90kg</span> (easy, well below peak)</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Example — Bench Press:</strong>
+                <span class="text-gray-300">2×8 @ RPE 6 → <span class="text-brand-magentaLight font-semibold">32.5kg</span> (easy, well below peak)</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-magenta mt-2 flex-shrink-0"></span>
+              <div>
+                <strong class="text-white block font-medium">Running:</strong>
+                <span class="text-gray-300">Tempo/speed session becomes an easy run; long run cut to ~60% of Week 3 distance, conversational pace.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="px-6 py-4 bg-brand-surface/90 border-t border-brand-border flex items-center text-xs text-gray-400 font-mono gap-1.5">
+          <i class="ph-bold ph-moon-stars"></i>
+          <span>Enter next block's Week 1 fresh, not fatigued</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Section 3: Key Rules -->
+  <section class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex items-center gap-3 mb-8">
+      <div class="h-6 w-1.5 bg-brand-magenta rounded-full shadow-neon"></div>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-wide uppercase text-white">
+        Key Rules for the <span class="text-brand-magenta text-glow">Block</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+      <div class="relative bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-brand-magenta/80 transition-all duration-300 flex flex-col justify-between">
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-8 h-8 rounded-lg bg-brand-magenta/20 border border-brand-magenta/50 text-brand-magenta flex items-center justify-center font-heading font-bold text-sm">01</span>
+            <i class="ph-bold ph-shield-warning text-xl text-brand-magentaLight"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-white mb-3">Deload Is Non-Negotiable</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Week 4 happens every block, regardless of how good you feel. Skipping it to chase one more hard week is how the Thursday/Sunday full-rest days stop being enough.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-brand-border text-xs text-gray-400 font-mono">
+          <span class="text-brand-magenta">Rule:</span> One deload every 4 weeks, fixed
+        </div>
+      </div>
+
+      <div class="relative bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-brand-magenta/80 transition-all duration-300 flex flex-col justify-between">
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-8 h-8 rounded-lg bg-brand-magenta/20 border border-brand-magenta/50 text-brand-magenta flex items-center justify-center font-heading font-bold text-sm">02</span>
+            <i class="ph-bold ph-scales text-xl text-brand-magentaLight"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-white mb-3">Saturday Stays Light All Block</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            Saturday's full-body anchor is recovery-oriented by design — progress its reps slightly, but don't load it as aggressively as Monday's deadlift across weeks 1–3.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-brand-border text-xs text-gray-400 font-mono">
+          <span class="text-brand-magenta">Keep:</span> RPE 6–7 on Saturday, even in Week 3
+        </div>
+      </div>
+
+      <div class="relative bg-brand-card rounded-2xl border border-brand-border p-6 hover:border-brand-magenta/80 transition-all duration-300 flex flex-col justify-between">
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-4">
+            <span class="w-8 h-8 rounded-lg bg-brand-magenta/20 border border-brand-magenta/50 text-brand-magenta flex items-center justify-center font-heading font-bold text-sm">03</span>
+            <i class="ph-bold ph-arrow-u-down-left text-xl text-brand-magentaLight"></i>
+          </div>
+          <h3 class="font-heading text-lg font-bold text-white mb-3">If RPE Reads High Early, Pull Back</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            If Week 2 already feels like Week 3's target RPE, hold the load flat an extra week instead of forcing the jump — running fatigue varies block to block.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-brand-border text-xs text-gray-400 font-mono">
+          <span class="text-brand-magenta">Adjustment:</span> Auto-regulate, don't force the plan
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-brand-border bg-brand-surface/90 py-8 px-4 text-center">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 font-mono">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brand-magenta"></span>
+        <span class="text-gray-300 font-medium">MONTHLY PERIODIZATION BLOCK</span>
+      </div>
+      <div>Designed for hybrid athletic performance & structural longevity</div>
+      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-brand-magenta hover:underline flex items-center gap-1">
+        Back to top <i class="ph ph-arrow-up"></i>
+      </button>
+    </div>
+  </footer>
+
+</body>
+</html>
