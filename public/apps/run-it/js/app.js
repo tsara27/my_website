@@ -7,8 +7,68 @@ const state = {
   trainingDays: 5,
   intensityModifier: 1.0,
   athleteName: 'Jane Doe',
-  targetDate: 'Upcoming Season'
+  targetDate: 'Upcoming Season',
+  planMode: 'race', // 'race' or 'base'
+  age: 30,
+  hrMaxSource: 'age', // 'age' or 'measured'
+  maxHr: null,
+  restingHr: 60,
+  baseCurrentKm: 25,
+  baseWeeks: 12
 };
+
+const MODE_ACTIVE_CLASS = 'py-2 rounded-lg font-semibold transition-all bg-magenta-600 text-white shadow-sm';
+const MODE_INACTIVE_CLASS = 'py-2 rounded-lg font-semibold transition-all text-gray-400 hover:text-white';
+
+// Progression run templates shown in the dashboard and the PDF
+function getProgressionGuide(base) {
+  return [
+    {
+      title: 'Z2 Progression Run',
+      when: 'Development phase · 1× per week on an easy day',
+      steps: [
+        { zone: 'z2',   text: 'First 2/3: settle into low–mid Zone 2' },
+        { zone: 'z2hi', text: 'Final 1/3: let pace drift up to the top of Zone 2' }
+      ],
+      rules: [
+        'Increase pace, not effort. HR must never reach Steady.',
+        'Breathing stays conversational the whole run.'
+      ]
+    },
+    {
+      title: 'Steady-Finish Long Run',
+      when: 'Aerobic Strength phase · replaces the long run',
+      steps: [
+        { zone: 'z1',     text: 'Warm-up: 10–15 min (≤2 km) easy jog' },
+        { zone: 'z2',     text: 'Aerobic block: even Zone 2' },
+        { zone: 'steady', text: `Finish: 15 min, +5 min each build week (max ${base.steadyMaxMin} min)` }
+      ],
+      rules: [
+        'Only add time if Zone 2 HR stayed stable (drift < 5%) in the aerobic block.',
+        'Steady block ≤ 35% of the long run. Cut it short if form breaks.',
+        'Deload weeks revert to a plain Zone 2 long run.'
+      ]
+    }
+  ];
+}
+
+// Single source for the aerobic base plan so the dashboard and the report stay in sync
+function computeBasePlan() {
+  const vo2 = calculateBalkeVO2(state.balkeDistanceMeters);
+  const mileage = calculateWeeklyMileage(vo2, state.runnerLevel, state.targetEvent, state.intensityModifier);
+  const hr = state.hrMaxSource === 'measured' && state.maxHr
+    ? calculateHeartRateZones({ measuredMaxHr: state.maxHr, restingHr: state.restingHr })
+    : calculateHeartRateZones({ age: state.age, restingHr: state.restingHr });
+  const base = generateAerobicBasePlan({
+    startKm: state.baseCurrentKm,
+    peakKm: mileage.target,
+    weeks: state.baseWeeks,
+    level: state.runnerLevel,
+    days: state.trainingDays,
+    vo2max: vo2
+  });
+  return { ...base, hr, peakKm: mileage.target };
+}
 
 // DOM Elements
 const inputDistance = document.getElementById('test-distance');
@@ -179,6 +239,92 @@ function renderApp() {
   document.getElementById('print-vo2').textContent = `${vo2.toFixed(1)} ml/kg/min`;
   document.getElementById('print-tier').textContent = tier.label;
   document.getElementById('print-vol').textContent = `${targetVal} ${unitLabel.toLowerCase()} / week`;
+
+  // 6. Aerobic Base Builder
+  const isBase = state.planMode === 'base';
+  document.getElementById('base-inputs').classList.toggle('hidden', !isBase);
+  document.getElementById('base-plan-card').classList.toggle('hidden', !isBase);
+  document.getElementById('race-schedule-card').classList.toggle('hidden', isBase);
+  document.getElementById('race-meso-card').classList.toggle('hidden', isBase);
+  document.getElementById('base-vol-unit').textContent = unitLabel.toLowerCase();
+
+  if (isBase) {
+    const base = computeBasePlan();
+    const u = unitLabel.toLowerCase();
+    const conv = km => isMiles ? km * KM_TO_MILES : km;
+    const fmtPaceRange = r => `${formatPace(r[0], isMiles)} - ${formatPace(r[1], isMiles)}`;
+    const lastWeek = base.plan[base.plan.length - 1];
+    const peakWeekVol = Math.max(...base.plan.map(w => w.volumeKm));
+
+    document.getElementById('base-summary').innerHTML =
+      `${state.baseWeeks} wks &bull; ${Math.round(conv(base.plan[0].volumeKm))} → ${Math.round(conv(peakWeekVol))} ${u}`;
+    document.getElementById('base-z2-hr').textContent = `${base.hr.z2[0]} - ${base.hr.z2[1]}`;
+    document.getElementById('base-hr-method').textContent = `bpm • Karvonen, RHR ${base.hr.restingHr}`;
+    document.getElementById('base-z2-pace').textContent = fmtPaceRange(base.paces.z2);
+    document.getElementById('base-z2-kph').textContent = `Treadmill ${formatKphRange(base.paces.z2)} kph`;
+    document.getElementById('base-pace-unit').textContent = paceUnit;
+    document.getElementById('base-steady').textContent = fmtPaceRange(base.paces.steady);
+    document.getElementById('base-steady-kph').textContent = `Treadmill ${formatKphRange(base.paces.steady)} kph`;
+    document.getElementById('base-steady-hr').textContent = `${base.hr.steady[0]} - ${base.hr.steady[1]} bpm`;
+    if (base.hr.maf != null) {
+      document.getElementById('base-maf-title').textContent = 'MAF Ceiling';
+      document.getElementById('base-maf').textContent = base.hr.maf;
+      document.getElementById('base-hrmax').textContent = `bpm • HRmax ${base.hr.hrMax} (age est.)`;
+    } else {
+      document.getElementById('base-maf-title').textContent = 'Max HR';
+      document.getElementById('base-maf').textContent = base.hr.hrMax;
+      document.getElementById('base-hrmax').textContent = 'bpm • measured';
+    }
+
+    // Progression run guide cards
+    const zoneText = z => `${base.hr.zones[z][0]}–${base.hr.zones[z][1]} bpm · ${fmtPaceRange(base.paces[z])} ${paceUnit} · TM ${formatKphRange(base.paces[z])} kph`;
+    const zoneDot = { z1: 'bg-gray-400', z2: 'bg-emerald-500', z2hi: 'bg-emerald-300', steady: 'bg-blue-400' };
+    document.getElementById('base-progression-guide').innerHTML = getProgressionGuide(base).map(g => `
+      <div class="p-3 rounded-xl bg-black/60 border border-blue-500/30 space-y-2">
+        <div>
+          <div class="text-xs font-bold text-white">${g.title}</div>
+          <div class="text-[10px] text-gray-500">${g.when}</div>
+        </div>
+        <ol class="space-y-1.5">
+          ${g.steps.map((st, i) => `
+            <li class="flex items-start gap-2 text-[11px]">
+              <span class="mt-1 w-2 h-2 rounded-full shrink-0 ${zoneDot[st.zone]}"></span>
+              <span>
+                <span class="text-gray-200">${i + 1}. ${st.text}</span>
+                <span class="block font-mono text-[10px] text-gray-400">${AEROBIC_ZONES[st.zone].short}: ${zoneText(st.zone)}</span>
+              </span>
+            </li>`).join('')}
+        </ol>
+        <ul class="list-disc list-inside text-[10px] text-gray-400 space-y-0.5">
+          ${g.rules.map(r => `<li>${r}</li>`).join('')}
+        </ul>
+      </div>`).join('');
+
+    const phaseColor = {
+      'Foundation': 'text-emerald-400',
+      'Development': 'text-blue-400',
+      'Aerobic Strength': 'text-yellow-400',
+      'Recovery': 'text-gray-400'
+    };
+    const tbody = document.getElementById('base-plan-tbody');
+    tbody.innerHTML = '';
+    base.plan.forEach(w => {
+      const tr = document.createElement('tr');
+      tr.className = `hover:bg-surface-cardHover/50 transition-colors ${w.phase === 'Recovery' ? 'bg-black/30' : ''}`;
+      tr.innerHTML = `
+        <td class="py-2.5 px-3 font-bold text-white">${w.week}</td>
+        <td class="py-2.5 px-3">
+          <span class="block font-sans font-bold text-[11px] ${phaseColor[w.phase]}">${w.phase}</span>
+          <span class="block text-[11px] text-gray-400 font-sans">${w.session}</span>
+        </td>
+        <td class="py-2.5 px-3 text-right font-bold text-magenta-400">${conv(w.volumeKm).toFixed(1)}</td>
+        <td class="py-2.5 px-3 text-right">${conv(w.longRunKm).toFixed(1)}</td>
+        <td class="py-2.5 px-3 text-right">${state.trainingDays - 1} × ${conv(w.easyRunKm).toFixed(1)}</td>
+        <td class="py-2.5 px-3 text-right text-gray-400">${formatDuration(w.minutes)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
 }
 
 // Input Event Listeners
@@ -222,10 +368,96 @@ targetDateInput.addEventListener('input', (e) => {
   state.targetDate = e.target.value;
 });
 
+// Plan Mode Toggle
+function setPlanMode(mode) {
+  state.planMode = mode;
+  document.getElementById('mode-race').className = mode === 'race' ? MODE_ACTIVE_CLASS : MODE_INACTIVE_CLASS;
+  document.getElementById('mode-base').className = mode === 'base' ? MODE_ACTIVE_CLASS : MODE_INACTIVE_CLASS;
+  renderApp();
+}
+document.getElementById('mode-race').addEventListener('click', () => setPlanMode('race'));
+document.getElementById('mode-base').addEventListener('click', () => {
+  setPlanMode('base');
+  showToast('Aerobic Base Builder generated');
+});
+
+// Aerobic Base Inputs
+const inputBaseCurrentVol = document.getElementById('base-current-vol');
+
+document.getElementById('base-age').addEventListener('input', (e) => {
+  const age = parseInt(e.target.value);
+  if (!isNaN(age) && age >= 10 && age <= 100) {
+    state.age = age;
+    renderApp();
+  }
+});
+
+// Max HR source: only one of age / measured max HR can be filled
+const HRSRC_ACTIVE = 'py-1.5 rounded font-semibold transition-all bg-emerald-600 text-white';
+const HRSRC_INACTIVE = 'py-1.5 rounded font-semibold transition-all text-gray-400 hover:text-white';
+const inputAge = document.getElementById('base-age');
+const inputMaxHr = document.getElementById('base-maxhr');
+
+function setHrMaxSource(source) {
+  state.hrMaxSource = source;
+  const measured = source === 'measured';
+  document.getElementById('hrsrc-age').className = measured ? HRSRC_INACTIVE : HRSRC_ACTIVE;
+  document.getElementById('hrsrc-max').className = measured ? HRSRC_ACTIVE : HRSRC_INACTIVE;
+  document.getElementById('age-field').classList.toggle('hidden', measured);
+  document.getElementById('maxhr-field').classList.toggle('hidden', !measured);
+  inputAge.disabled = measured;
+  inputMaxHr.disabled = !measured;
+  if (measured) {
+    inputAge.value = '';
+    state.age = 30;
+    inputMaxHr.focus();
+  } else {
+    inputMaxHr.value = '';
+    state.maxHr = null;
+    inputAge.value = state.age;
+  }
+  renderApp();
+}
+document.getElementById('hrsrc-age').addEventListener('click', () => setHrMaxSource('age'));
+document.getElementById('hrsrc-max').addEventListener('click', () => setHrMaxSource('measured'));
+
+inputMaxHr.addEventListener('input', (e) => {
+  const v = parseInt(e.target.value);
+  state.maxHr = (!isNaN(v) && v >= 120 && v <= 230) ? v : null;
+  renderApp();
+});
+
+document.getElementById('base-rhr').addEventListener('input', (e) => {
+  const rhr = parseInt(e.target.value);
+  if (!isNaN(rhr) && rhr >= 30 && rhr <= 110) {
+    state.restingHr = rhr;
+    renderApp();
+  }
+});
+
+inputBaseCurrentVol.addEventListener('input', (e) => {
+  const val = parseFloat(e.target.value);
+  if (!isNaN(val) && val > 0) {
+    state.baseCurrentKm = state.unit === 'mi' ? val * MILES_TO_KM : val;
+    renderApp();
+  }
+});
+
+document.getElementById('base-weeks').addEventListener('change', (e) => {
+  state.baseWeeks = parseInt(e.target.value);
+  renderApp();
+});
+
+function syncBaseVolumeInput() {
+  const v = state.unit === 'mi' ? state.baseCurrentKm * KM_TO_MILES : state.baseCurrentKm;
+  inputBaseCurrentVol.value = Math.round(v);
+}
+
 // Unit Toggles
 btnUnitKm.addEventListener('click', () => {
   if (state.unit === 'km') return;
   state.unit = 'km';
+  syncBaseVolumeInput();
   btnUnitKm.className = 'px-3 py-1 rounded font-medium transition-all bg-magenta-600 text-white shadow-sm';
   btnUnitMi.className = 'px-3 py-1 rounded font-medium transition-all text-gray-400 hover:text-white';
   renderApp();
@@ -235,6 +467,7 @@ btnUnitKm.addEventListener('click', () => {
 btnUnitMi.addEventListener('click', () => {
   if (state.unit === 'mi') return;
   state.unit = 'mi';
+  syncBaseVolumeInput();
   btnUnitMi.className = 'px-3 py-1 rounded font-medium transition-all bg-magenta-600 text-white shadow-sm';
   btnUnitKm.className = 'px-3 py-1 rounded font-medium transition-all text-gray-400 hover:text-white';
   renderApp();

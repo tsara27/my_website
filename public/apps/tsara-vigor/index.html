@@ -988,6 +988,12 @@
                         class="bg-slate-900 text-slate-300 p-4 rounded-xl text-[11px] font-mono overflow-x-auto w-full max-h-[160px] border border-slate-700"
                         id="apps-script-code"
                       >
+// Read a date cell as the day shown in the sheet, not as UTC
+function toDateString(date) {
+  var timeZone = SpreadsheetApp.getActiveSpreadsheet().getSpreadsheetTimeZone();
+  return Utilities.formatDate(date, timeZone, "yyyy-MM-dd");
+}
+
 function doGet(e) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   var data = sheet.getDataRange().getValues();
@@ -1000,7 +1006,7 @@ function doGet(e) {
   for (var i = 1; i < data.length; i++) {
     var row = {};
     for (var j = 0; j < headers.length; j++) {
-      row[headers[j]] = data[i][j];
+      row[headers[j]] = data[i][j] instanceof Date ? toDateString(data[i][j]) : data[i][j];
     }
     rows.push(row);
   }
@@ -1025,8 +1031,7 @@ function doPost(e) {
       for (var i = 1; i < data.length; i++) {
         var sheetDate = data[i][0];
         if (sheetDate instanceof Date) {
-          var tzOffset = sheetDate.getTimezoneOffset() * 60000;
-          sheetDate = new Date(sheetDate.getTime() - tzOffset).toISOString().split('T')[0];
+          sheetDate = toDateString(sheetDate);
         } else {
           sheetDate = String(sheetDate).trim();
         }
@@ -1064,8 +1069,7 @@ function doPost(e) {
     for (var i = 1; i < data.length; i++) {
       var sheetDate = data[i][0];
       if (sheetDate instanceof Date) {
-        var tzOffset = sheetDate.getTimezoneOffset() * 60000;
-        sheetDate = new Date(sheetDate.getTime() - tzOffset).toISOString().split('T')[0];
+        sheetDate = toDateString(sheetDate);
       } else {
         sheetDate = String(sheetDate).trim();
       }

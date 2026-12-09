@@ -25,45 +25,47 @@ function getFitnessTier(vo2) {
 }
 
 /**
- * Calculate Recommended Baseline Weekly Mileage
- * Factors: VO2 Max (aerobic engine), Experience Level (orthopedic durability), Target Race (fuel demands)
+ * Calculate Recommended Weekly Mileage (peak of a normal build, in km)
+ *
+ * Experience level + event set the volume RANGE, because orthopedic durability
+ * (tendons, bone) adapts more slowly than the cardiovascular system and is the
+ * main limiter of safe volume. Ranges are calibrated to the peak weekly volume
+ * of widely used plans (Higdon novice/intermediate, Pfitzinger 18/55–18/85,
+ * Daniels 2Q, elite group norms).
+ *
+ * VO2max then positions the runner INSIDE that range, relative to the VO2
+ * typical for their level. A talented beginner reaches the top of the beginner
+ * range but is not pushed into intermediate volume.
  */
+const VOLUME_RANGES_KM = {
+  '5k':     { beginner: [20, 35], intermediate: [35, 55], advanced: [55, 85],  elite: [90, 140] },
+  half:     { beginner: [25, 45], intermediate: [40, 65], advanced: [65, 100], elite: [100, 160] },
+  marathon: { beginner: [40, 60], intermediate: [55, 85], advanced: [85, 130], elite: [130, 200] },
+  base:     { beginner: [20, 40], intermediate: [35, 60], advanced: [60, 90],  elite: [90, 150] }
+};
+
+// VO2max (ml/kg/min) spanning the bottom → top of each level's volume range
+const LEVEL_VO2_BANDS = {
+  beginner:     [30, 45],
+  intermediate: [38, 52],
+  advanced:     [45, 60],
+  elite:        [55, 75]
+};
+
 function calculateWeeklyMileage(vo2, level, event, modifier) {
-  // Base volume derived from aerobic fitness (VO2)
-  // Higher aerobic fitness permits more volume without metabolic exhaustion
-  let baseVolumeKm = (vo2 - 25) * 1.35; // e.g. VO2 50 -> 25 * 1.35 = ~33.7 km base
+  const ranges = VOLUME_RANGES_KM[event] || VOLUME_RANGES_KM.base;
+  const [volLo, volHi] = ranges[level] || ranges.intermediate;
+  const [vo2Lo, vo2Hi] = LEVEL_VO2_BANDS[level] || LEVEL_VO2_BANDS.intermediate;
 
-  // Experience multiplier
-  const levelMultipliers = {
-    'beginner': 0.75,
-    'intermediate': 1.0,
-    'advanced': 1.30,
-    'elite': 1.65
-  };
-  const levelMult = levelMultipliers[level] || 1.0;
-
-  // Event modifier
-  const eventMultipliers = {
-    '5k': 0.85,
-    'half': 1.15,
-    'marathon': 1.45,
-    'base': 1.00
-  };
-  const eventMult = eventMultipliers[event] || 1.0;
-
-  let targetKm = (baseVolumeKm * levelMult * eventMult) * modifier;
-
-  // Safe minimum clamping
-  if (targetKm < 20) targetKm = 20;
-
-  const safeMinKm = Math.round(targetKm * 0.82);
-  const safeMaxKm = Math.round(targetKm * 1.18);
-  const recommendedKm = Math.round(targetKm);
+  const position = Math.min(Math.max((vo2 - vo2Lo) / (vo2Hi - vo2Lo), 0), 1);
+  const targetKm = Math.max(15, (volLo + position * (volHi - volLo)) * modifier);
 
   return {
-    target: recommendedKm,
-    min: safeMinKm,
-    max: safeMaxKm
+    target: Math.round(targetKm),
+    min: Math.round(targetKm * 0.85),
+    max: Math.round(targetKm * 1.15),
+    range: [volLo, volHi],
+    position
   };
 }
 
@@ -178,3 +180,231 @@ function generateWeeklySchedule(totalVol, days, unit) {
   });
 }
 
+
+/* ------------------------------------------------------------------
+ * AEROBIC BASE BUILDER
+ * ------------------------------------------------------------------
+ * Heart rate (Karvonen / heart-rate reserve method):
+ *   HRmax  = measured value if provided, else 208 - 0.7 × age (Tanaka et al., 2001)
+ *   HRR    = HRmax - resting HR
+ *   Target = resting HR + %intensity × HRR  (Zone 2 = 60–70% HRR)
+ *   MAF    = 180 - age                      (Maffetone ceiling, age mode only)
+ *
+ * Pace (tied to the same intensity as the HR zone):
+ *   %HRR ≈ %VO2 reserve                     (Swain & Leutholtz, 1997)
+ *   VO2  = 0.2 × v + 3.5  (v in m/min)      (ACSM running equation)
+ *   => v = f × (VO2max - 3.5) / 0.2
+ *
+ * Volume: 3:1 build/deload mesocycles. Build rate, absolute step cap and deload depth
+ * depend on experience (see BASE_LEVEL_RULES). Capped at prescribed volume.
+ * ------------------------------------------------------------------ */
+
+// Intensity bands shared by HR and pace (fraction of HR reserve ≈ fraction of VO2 reserve)
+const AEROBIC_ZONES = {
+  z1:     { name: 'Zone 1 · Recovery',     short: 'Z1',     hrr: [0.50, 0.60] },
+  z2:     { name: 'Zone 2 · Aerobic Base', short: 'Z2',     hrr: [0.60, 0.70] },
+  z2hi:   { name: 'Upper Zone 2',          short: 'Z2+',    hrr: [0.65, 0.70] },
+  steady: { name: 'Steady · Low Zone 3',   short: 'Steady', hrr: [0.70, 0.78] }
+};
+
+// Pass either age (HRmax estimated) or measuredMaxHr (used directly), not both.
+function calculateHeartRateZones({ age = null, measuredMaxHr = null, restingHr }) {
+  const isMeasured = measuredMaxHr != null;
+  const hrMax = isMeasured ? Math.round(measuredMaxHr) : Math.round(208 - 0.7 * age);
+  const maf = isMeasured ? null : 180 - age;
+  const rhr = (restingHr && restingHr >= 30 && restingHr < hrMax) ? restingHr : 60;
+  const hrr = hrMax - rhr;
+  const zones = {};
+  Object.entries(AEROBIC_ZONES).forEach(([key, z]) => {
+    zones[key] = z.hrr.map(f => Math.round(rhr + f * hrr));
+  });
+  return {
+    hrMax, maf, restingHr: rhr, hrr, zones,
+    hrMaxSource: isMeasured ? 'measured' : 'age',
+    method: 'Karvonen (% HR reserve)',
+    z2: zones.z2,
+    steady: zones.steady
+  };
+}
+
+// Pace in sec/km for each zone: [fast, slow]
+function calculateAerobicPaces(vo2max) {
+  const secPerKm = f => 60000 / ((f * (vo2max - 3.5)) / 0.2);
+  const paces = {};
+  Object.entries(AEROBIC_ZONES).forEach(([key, z]) => {
+    paces[key] = [secPerKm(z.hrr[1]), secPerKm(z.hrr[0])];
+  });
+  return paces;
+}
+
+/**
+ * Level rules for the base phase.
+ *  growth     – weekly build rate. Novices: keep ≤ ~10%/wk (Nielsen 2014: >30% over 2 wks ↑ injury).
+ *               Elites build slower in % terms: they already train near their ceiling.
+ *  maxStepKm  – absolute weekly increase cap, so high-volume runners don't add 10+ km at once.
+ *  deload     – recovery-week volume vs previous build week. Less experienced runners need deeper deloads.
+ *  longRunCapMin – time cap (Daniels: long run ≤ ~150 min for most runners).
+ */
+const BASE_LEVEL_RULES = {
+  beginner:     { growth: 1.06, maxStepKm: 3,  deload: 0.70, longRunCapMin: 90,  steadyMaxMin: 20 },
+  intermediate: { growth: 1.08, maxStepKm: 5,  deload: 0.75, longRunCapMin: 120, steadyMaxMin: 30 },
+  advanced:     { growth: 1.10, maxStepKm: 8,  deload: 0.80, longRunCapMin: 150, steadyMaxMin: 40 },
+  elite:        { growth: 1.07, maxStepKm: 10, deload: 0.85, longRunCapMin: 165, steadyMaxMin: 45 }
+};
+
+// Long run share of weekly volume by run days. Fewer days → bigger share, but always
+// clearly longer than an easy run (Daniels: ~25–30% of weekly volume at 5–6 days).
+const LONG_RUN_SHARE_BY_DAYS = { 3: 0.40, 4: 0.33, 5: 0.28, 6: 0.25, 7: 0.22 };
+
+const midPace = r => (r[0] + r[1]) / 2;
+
+/**
+ * Progression run prescriptions.
+ *  - Development: "Zone 2 progression" on an easy day. Run the first 2/3 in Z2,
+ *    then drift to the top of Z2 for the final third. Teaches pacing without leaving the aerobic zone.
+ *  - Aerobic Strength: "Steady-finish long run". The steady block grows each build week
+ *    (15 → 20 → 25 → … min, capped by level and at 35% of the long run) to raise aerobic threshold.
+ */
+function buildZ2Progression(km, paces) {
+  const finishKm = km / 3;
+  return {
+    kind: 'progression', title: 'Z2 Progression Run', km,
+    segments: [
+      { zone: 'z2',   km: km - finishKm, label: 'Settle in: low–mid Zone 2' },
+      { zone: 'z2hi', km: finishKm,      label: 'Final third: drift to top of Zone 2' }
+    ],
+    note: 'Pace rises, effort stays aerobic. Never cross into Steady HR.'
+  };
+}
+
+function buildSteadyFinishLongRun(km, steadyMin, paces) {
+  const steadyKm = Math.min((steadyMin * 60) / midPace(paces.steady), km * 0.35);
+  const warmKm = Math.min(2, km * 0.15);
+  return {
+    kind: 'progression', title: 'Steady-Finish Progression Long Run', km, steadyMin,
+    segments: [
+      { zone: 'z1',     km: warmKm,                  label: 'Warm-up: easy jog' },
+      { zone: 'z2',     km: km - warmKm - steadyKm,  label: 'Aerobic block: steady Zone 2' },
+      { zone: 'steady', km: steadyKm,                label: `Finish: ~${Math.round(steadyKm * midPace(paces.steady) / 60)} min at Steady` }
+    ],
+    note: 'Only progress if HR in the Zone 2 block stayed stable. Stop the steady block if form breaks.'
+  };
+}
+
+/**
+ * Build a week-by-week aerobic base plan (all volumes in km). Every session carries its HR zone(s).
+ */
+function generateAerobicBasePlan({ startKm, peakKm, weeks, level, days, vo2max }) {
+  const rules = BASE_LEVEL_RULES[level] || BASE_LEVEL_RULES.intermediate;
+  const paces = calculateAerobicPaces(vo2max);
+  const z2MidSecPerKm = midPace(paces.z2);
+  const longRunCapKm = (rules.longRunCapMin * 60) / z2MidSecPerKm;
+
+  startKm = Math.max(10, startKm);
+  peakKm = Math.max(startKm, peakKm);
+
+  const phaseOf = w => {
+    const third = weeks / 3;
+    if (w <= third) return 'Foundation';
+    if (w <= third * 2) return 'Development';
+    return 'Aerobic Strength';
+  };
+
+  const keySession = {
+    'Foundation': 'All runs in Zone 2. Add 4–6 × 20s relaxed strides after 2 easy runs.',
+    'Development': 'Zone 2 + 6–10 × 10s flat-road sprints once a week. One Z2 progression run.',
+    'Aerobic Strength': 'Long run becomes a steady-finish progression run. Keep flat sprints + strides.',
+    'Recovery': `Deload: −${Math.round((1 - rules.deload) * 100)}% volume, strides only. Let adaptations consolidate.`
+  };
+
+  const plan = [];
+  let buildVol = startKm;
+  let strengthBuildWeeks = 0;
+  for (let w = 1; w <= weeks; w++) {
+    const isDeload = w % 4 === 0;
+    let vol;
+    if (isDeload) {
+      vol = buildVol * rules.deload;
+    } else {
+      if (w > 1) buildVol = Math.min(peakKm, buildVol * rules.growth, buildVol + rules.maxStepKm);
+      vol = buildVol;
+    }
+
+    const longShare = LONG_RUN_SHARE_BY_DAYS[days] || 0.28;
+    const longRun = Math.min(vol * longShare, longRunCapKm);
+    const easyCount = Math.max(days - 1, 1);
+    const easyRun = (vol - longRun) / easyCount;
+    const phase = isDeload ? 'Recovery' : phaseOf(w);
+
+    // Long run
+    const sessions = [];
+    let progressionText = '';
+    if (phase === 'Aerobic Strength') {
+      const steadyMin = Math.min(15 + strengthBuildWeeks * 5, rules.steadyMaxMin);
+      strengthBuildWeeks++;
+      const lr = buildSteadyFinishLongRun(longRun, steadyMin, paces);
+      sessions.push(lr);
+      const s = lr.segments;
+      progressionText = `Progression long run: ${s[0].km.toFixed(1)} km Z1 → ${s[1].km.toFixed(1)} km Z2 → ${s[2].km.toFixed(1)} km Steady (~${steadyMin} min).`;
+    } else {
+      sessions.push({
+        kind: 'long', title: 'Long Aerobic Run', km: longRun,
+        segments: [{ zone: 'z2', km: longRun, label: 'Even Zone 2 throughout' }]
+      });
+    }
+
+    // Easy days
+    for (let i = 0; i < easyCount; i++) {
+      if (phase === 'Development' && i === 0 && easyCount >= 2) {
+        const pr = buildZ2Progression(easyRun, paces);
+        sessions.push(pr);
+        progressionText = `Z2 progression run: ${pr.segments[0].km.toFixed(1)} km Z2 → ${pr.segments[1].km.toFixed(1)} km upper Z2.`;
+      } else if ((phase === 'Development' || phase === 'Aerobic Strength') && i === easyCount - 1) {
+        sessions.push({
+          kind: 'easy', title: 'Easy Run + Flat Sprints', km: easyRun,
+          segments: [{ zone: 'z2', km: easyRun, label: 'Zone 2, then 6–10 × 10s flat-road sprints @ ~95% effort, 2 min walk recovery (effort-based)' }]
+        });
+      } else if (phase === 'Recovery' && i === 0) {
+        sessions.push({
+          kind: 'recovery', title: 'Recovery Run', km: easyRun,
+          segments: [{ zone: 'z1', km: easyRun, label: 'Very easy, nasal-breathing effort' }]
+        });
+      } else {
+        const strides = i < 2 && phase !== 'Development';
+        sessions.push({
+          kind: 'easy', title: strides ? 'Easy Run + Strides' : 'Easy Aerobic Run', km: easyRun,
+          segments: [{ zone: 'z2', km: easyRun, label: strides ? 'Zone 2, then 4–6 × 20s strides' : 'Conversational Zone 2' }]
+        });
+      }
+    }
+
+    let session = keySession[phase];
+    if (progressionText) session += ' ' + progressionText;
+    if (w === weeks) session += ' Re-test Balke 15-min run at the end of this week.';
+
+    plan.push({
+      week: w,
+      phase,
+      volumeKm: vol,
+      longRunKm: longRun,
+      easyRunKm: easyRun,
+      minutes: Math.round(sessions.reduce((t, ss) =>
+        t + ss.segments.reduce((a, seg) => a + seg.km * midPace(paces[seg.zone]), 0), 0) / 60),
+      session,
+      sessions
+    });
+  }
+  return { plan, paces, longRunCapMin: rules.longRunCapMin, steadyMaxMin: rules.steadyMaxMin };
+}
+
+// Treadmill speed (km/h) for a pace range [fast, slow] in sec/km → "slow–fast" ascending
+function formatKphRange(range) {
+  const kph = sec => (3600 / sec).toFixed(1);
+  return `${kph(range[1])}–${kph(range[0])}`;
+}
+
+function formatDuration(minutes) {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h > 0 ? `${h}h ${m < 10 ? '0' : ''}${m}m` : `${m}m`;
+}

@@ -12,6 +12,18 @@ let chartInstance = null;
 let activeDeleteDate = null;
 let toastTimeout = null;
 
+// All entry dates are calendar days in GMT+7 (no daylight saving)
+const GMT7_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+function toGmt7Date(value) {
+  if (!value) return "";
+  const str = String(value).trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+  const time = new Date(value).getTime();
+  if (isNaN(time)) return str;
+  return new Date(time + GMT7_OFFSET_MS).toISOString().split("T")[0];
+}
+
 window.onload = function () {
   // Apply theme on load
   if (
@@ -25,7 +37,7 @@ window.onload = function () {
   }
 
   // Set default date to today
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = toGmt7Date(new Date());
   document.getElementById("entry-date").value = todayStr;
 
   // Load saved settings
@@ -78,9 +90,7 @@ function silentPullFromSheet() {
       if (Array.isArray(rows) && rows.length > 0) {
         const parsed = rows
           .map((r) => {
-            const dateVal = r["Date"]
-              ? String(r["Date"]).split("T")[0]
-              : "";
+            const dateVal = toGmt7Date(r["Date"]);
             return {
               Date: dateVal,
               Weight:
@@ -767,7 +777,7 @@ function autoPushSingleEntry(entry) {
 }
 
 function resetForm() {
-  const todayStr = new Date().toISOString().split("T")[0];
+  const todayStr = toGmt7Date(new Date());
   document.getElementById("entry-date").value = todayStr;
   document.getElementById("entry-notes").value = "";
   initSliderDefaults();
@@ -887,9 +897,7 @@ function pullDataFromSheet() {
       // Flexible key mapping to handle column name changes
       const parsed = rows
         .map((r) => {
-          const dateVal = r["Date"]
-            ? String(r["Date"]).split("T")[0]
-            : "";
+          const dateVal = toGmt7Date(r["Date"]);
           return {
             Date: dateVal,
             Weight:
