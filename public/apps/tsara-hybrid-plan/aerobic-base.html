@@ -91,7 +91,7 @@ tailwind.config.theme.extend.boxShadow.stripe='0 30px 60px -12px rgba(255,0,127,
 <section id="benchmark" class="py-10 md:py-16">
   <div class="mx-auto max-w-6xl px-4 sm:px-[5vw]">
     <h2 class="text-[26px] md:text-4xl font-bold tracking-tight leading-tight">Same heart rate, faster pace</h2>
-    <p class="text-sub max-w-[62ch] mt-2.5">Week 1 and week 12 Saturday: 1 km warm-up, then 5 km held at 160–165 bpm. Log the average pace of the 5 km. A faster pace at the same HR is your aerobic gain.</p>
+    <p class="text-sub max-w-[62ch] mt-2.5">Week 1 and week 12 Day 3: 1 km warm-up, then 5 km held at 160–165 bpm. Log the average pace of the 5 km. A faster pace at the same HR is your aerobic gain.</p>
     <div class="grid gap-4 mt-6 grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))]">
       <label for="b1" class="flex flex-col gap-1.5 text-sm text-sub font-medium">Week 1 pace (min:sec /km)
         <input id="b1" inputmode="numeric" placeholder="7:45" autocomplete="off" class="h-12 rounded-lg border border-line bg-card px-3.5 text-lg font-semibold text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-acc"></label>
@@ -116,7 +116,7 @@ tailwind.config.theme.extend.boxShadow.stripe='0 30px 60px -12px rgba(255,0,127,
 const P=['Foundation','Foundation','Foundation','Lighter week','Build','Build','Build','Lighter week','Extend','Extend','Extend (peak)','Lighter week + retest'];
 const E='153–171',ST='Easy 153–171 · steady 172–178',BM='160–165';
 const S=[
-[1,'Tue','Easy',5,E,'Conversational. Slow down or walk briefly if HR passes 171.'],[1,'Thu','Easy',5,E,'Same as Tuesday. Relaxed, no pace targets.'],[1,'Sat','Benchmark',6,BM,'1 km warm-up, then 5 km held at 160–165 bpm. Log the average pace below.'],[1,'Sun','Long easy',7,E,'Easy the whole way.'],
+[1,'Tue','Easy',5,E,'Conversational. Slow down or walk briefly if HR passes 171.'],[1,'Thu','Easy',5,E,'Same as Day 1. Relaxed, no pace targets.'],[1,'Sat','Benchmark',6,BM,'1 km warm-up, then 5 km held at 160–165 bpm. Log the average pace below.'],[1,'Sun','Long easy',7,E,'Easy the whole way.'],
 [2,'Tue','Easy',5,E,'Conversational.'],[2,'Thu','Easy + strides',5,E,'After the easy km: 4 × 20 s strides on flat ground, full walk-back recovery.'],[2,'Sat','Easy',6,E,'Conversational.'],[2,'Sun','Long easy',8,E,'Easy the whole way.'],
 [3,'Tue','Easy',6,E,'Conversational.'],[3,'Thu','Easy + strides',6,E,'6 × 20 s strides, flat, full recovery.'],[3,'Sat','Easy',5,E,'Conversational.'],[3,'Sun','Long easy',9,E,'Easy the whole way.'],
 [4,'Tue','Easy',5,E,'Lighter week: let weeks 1–3 sink in.'],[4,'Thu','Easy + strides',5,E,'4 × 20 s strides.'],[4,'Sat','Easy',5,E,'Lighter week.'],[4,'Sun','Long easy',6,E,'Shorter long run.'],
@@ -129,7 +129,7 @@ const S=[
 [11,'Tue','Easy',8,E,'Conversational.'],[11,'Thu','Steady',8,ST,'20 min continuous steady, easy before and after.'],[11,'Sat','Easy',8,E,'Conversational.'],[11,'Sun','Long easy',9,E,'Easy the whole way.'],
 [12,'Tue','Easy',5,E,'Absorb week before the retest.'],[12,'Thu','Easy + strides',5,E,'6 × 20 s strides.'],[12,'Sat','Benchmark',6,BM,'Repeat the week 1 test and log the pace below.'],[12,'Sun','Long easy',8,E,'Easy. Then check Garmin for a new threshold estimate.']
 ].map(([w,d,t,km,hr,n])=>({w,d,t,km,hr,n,id:w+'-'+d}));
-const DL=[4,8,12],OFF={Tue:1,Thu:3,Sat:5,Sun:6},MAX=33,TOTAL=326;
+const DL=[4,8,12],OFF={Tue:1,Thu:3,Sat:5,Sun:6},DAY={Tue:'Day 1',Thu:'Day 2',Sat:'Day 3',Sun:'Day 4'},MAX=33,TOTAL=326;
 const Z=[['Z1',140,153,'<153','#8792a2','Warm-up, cool-down, walk breaks'],['Z2',153,171,'153–171','#ff007f','All easy and long runs'],['Z3',172,182,'172–182','#a78bfa','Steady reps, weeks 7–11; cap at 178'],['Z4',184,196,'184–196','#ff9a52','Not used in this block'],['Z5',196,200,'>196','#c2410c','Strides only, too short for HR to matter']];
 const $=i=>document.getElementById(i);
 const KEY='aerobic-base-v1';
@@ -155,7 +155,7 @@ function week(){
   $('chips').innerHTML=Array.from({length:12},(_,i)=>{const n=i+1,full=wk(n).every(s=>st.done[s.id]),on=n===w;
     return `<button class="flex-none snap-start min-w-[52px] h-11 px-3.5 rounded-full border font-semibold cursor-pointer ${FOCUS} ${on?'bg-acc border-acc text-white':'bg-card '+(full?'border-ok':'border-line')}" aria-pressed="${on}" data-w="${n}">W${n}</button>`}).join('');
   $('cards').innerHTML=a.map(s=>{const d=!!st.done[s.id],dt=dateOf(s);
-    return `<article class="flex flex-col gap-2.5 rounded-2xl border p-4 ${d?'border-ok':'border-line'} bg-soft"><div class="text-sm font-medium text-sub">${s.d}${dt?' · '+dt:''}</div><h3 class="text-lg font-semibold leading-tight">${s.t}</h3><div class="text-[34px] font-bold tracking-tighter leading-none">${s.km}<small class="text-[15px] font-medium text-sub ml-1">km</small></div><span class="self-start rounded-full bg-acc2 px-2.5 py-1 text-[13px] font-semibold">${s.hr} bpm</span><p class="m-0 flex-1 text-sub text-[15px]">${s.n}</p><button class="tick h-11 rounded-lg border font-semibold cursor-pointer ${FOCUS} ${d?'bg-ok border-ok text-white':'bg-card border-line'}" data-id="${s.id}" aria-pressed="${d}">${d?'Done ✓':'Mark as done'}</button></article>`}).join('');
+    return `<article class="flex flex-col gap-2.5 rounded-2xl border p-4 ${d?'border-ok':'border-line'} bg-soft"><div class="text-sm font-medium text-sub">${DAY[s.d]}${dt?' · '+dt:''}</div><h3 class="text-lg font-semibold leading-tight">${s.t}</h3><div class="text-[34px] font-bold tracking-tighter leading-none">${s.km}<small class="text-[15px] font-medium text-sub ml-1">km</small></div><span class="self-start rounded-full bg-acc2 px-2.5 py-1 text-[13px] font-semibold">${s.hr} bpm</span><p class="m-0 flex-1 text-sub text-[15px]">${s.n}</p><button class="tick h-11 rounded-lg border font-semibold cursor-pointer ${FOCUS} ${d?'bg-ok border-ok text-white':'bg-card border-line'}" data-id="${s.id}" aria-pressed="${d}">${d?'Done ✓':'Mark as done'}</button></article>`}).join('');
   $('chips').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function zones(){
@@ -183,7 +183,7 @@ document.addEventListener('click',e=>{
 $('startDate').addEventListener('change',e=>{st.start=e.target.value;setWeekFromDate();all()});
 $('b1').addEventListener('input',e=>{st.b1=e.target.value;gain();save()});
 $('b12').addEventListener('input',e=>{st.b12=e.target.value;gain();save()});
-addEventListener('claude:export',e=>e.detail.setRows('#cards',S.map(s=>({Week:s.w,Phase:P[s.w-1],Day:s.d,Session:s.t,Km:s.km,'Target HR':s.hr,Notes:s.n,Done:st.done[s.id]?'Yes':'No'}))));
+addEventListener('claude:export',e=>e.detail.setRows('#cards',S.map(s=>({Week:s.w,Phase:P[s.w-1],Day:DAY[s.d],Session:s.t,Km:s.km,'Target HR':s.hr,Notes:s.n,Done:st.done[s.id]?'Yes':'No'}))));
 const h=window.claude?.hot;
 if(h?.ready)h.ready(start);else start(h?.data??null);
 }
