@@ -18,7 +18,7 @@ function Hero() {
             product, please get in touch with me and{" "}
             <a
               href="mailto:tsara.tf@gmail.com?Subject=Hello%20Tsara!"
-              className="underline hover:no-underline hover:text-candy-pink"
+              className="no-underline hover:no-underline text-amber-700 hover:text-candy-pink"
             >
               let&apos;s talk
             </a>
