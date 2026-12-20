@@ -26,7 +26,7 @@ function Hero() {
           loading="eager"
           width={487}
           height={600}
-          alt="Working illustration"
+          alt="Illustration of a woman working on a laptop"
         />
       </div>
     </section>

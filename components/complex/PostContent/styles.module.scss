@@ -40,10 +40,10 @@
 }
 
 .markdown a {
-  @apply text-candy-pink;
+  @apply text-candy-pink underline;
 
   &:hover {
-    @apply text-candy-pink/80 underline;
+    @apply text-candy-pink/80;
     text-decoration-color: inherit;
   }
 }

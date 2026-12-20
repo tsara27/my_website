@@ -21,11 +21,16 @@ function LandingPageLayout({ title, description, tags, children }: Props) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <main className="font-sans">
+      <div className="font-sans">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <Navbar />
-        {children}
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
-      </main>
+      </div>
     </>
   );
 }

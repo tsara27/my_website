@@ -12,7 +12,7 @@ const PostImage = ({ imageName }: Props) => {
       <Image
         src={image}
         //src={vercel}
-        alt="Photo by Anna Pelzer on Unsplash"
+        alt=""
         width={800}
         height={600}
         style={{

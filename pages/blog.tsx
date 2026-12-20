@@ -11,7 +11,7 @@ type Props = {
 const Blog = ({ allPosts }: Props) => {
   return (
     <BlogLayout
-      title="Tsara Sudrajat - Software Engineer"
+      title="Blog - Tsara Fatma"
       description="Blog posts"
     >
       <BlogPosts posts={allPosts} />

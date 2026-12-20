@@ -12,14 +12,14 @@ function Companies({ companies }: Props) {
 
   const companyLists = companies.map((company, index) => {
     return (
-      <div className="h-20 m-14 grayscale xs:h-8 xs:m-6" key={index}>
+      <li className="h-20 m-14 grayscale xs:h-8 xs:m-6" key={index}>
         <Image
-          alt="Company image"
+          alt={company["name"] ?? "Company logo"}
           src={company["logo"]}
           height={company["height"]}
           width={company["width"]}
         />
-      </div>
+      </li>
     );
   });
 
@@ -29,9 +29,9 @@ function Companies({ companies }: Props) {
         <h2 className="font-display text-gray xs:text-4xl sm:text-4xl md:text-5xl mb-8 mt-12 pl-8">
           I Helped These Companies
         </h2>
-        <div className="sm:container mx-auto flex flex-row flex-wrap">
+        <ul className="sm:container mx-auto flex flex-row flex-wrap">
           {companyLists}
-        </div>
+        </ul>
       </div>
     </section>
   );
