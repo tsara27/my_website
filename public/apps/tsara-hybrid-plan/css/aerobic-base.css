@@ -1,0 +1,17 @@
+:root{color-scheme:dark;--bg:#070709;--ink:#f1f5f9;--sub:#aab2c0;--soft:#201821;--line:#2a1728;--card:#15151c;--acc2:#3d1430}
+h1,h2,h3{font-family:"Chakra Petch",Inter,sans-serif}
+*{min-width:0}
+.hero::before{content:"";position:absolute;inset:0 0 18% 0;z-index:-1;background:linear-gradient(115deg,#5a0030 0%,#99004d 30%,#ff007f 60%,#ff4da6 82%,#ff9a52 100%);background-size:300% 300%;animation:wave 22s ease-in-out infinite}
+@keyframes wave{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(max-width:820px){.hero::before{inset:0 0 45% 0}}
+.dl{background:repeating-linear-gradient(135deg,var(--acc2) 0 6px,transparent 6px 10px)!important;outline:1px solid var(--acc2)}
+.waves{position:absolute;left:0;right:0;bottom:18%;height:clamp(50px,8vw,110px);z-index:-1;pointer-events:none}
+@media(max-width:820px){.waves{bottom:45%}}
+.waves svg{display:block;width:100%;height:100%}
+.waves use{fill:var(--bg);animation:drift 28s cubic-bezier(.55,.5,.45,.5) infinite}
+.waves use:nth-of-type(1){opacity:.7;animation-delay:-2s;animation-duration:9s}
+.waves use:nth-of-type(2){opacity:.5;animation-delay:-3s;animation-duration:13s}
+.waves use:nth-of-type(3){opacity:.3;animation-delay:-4s;animation-duration:19s}
+.waves use:nth-of-type(4){opacity:1;animation-delay:-5s;animation-duration:28s}
+@keyframes drift{0%{transform:translate3d(-90px,0,0)}100%{transform:translate3d(85px,0,0)}}
+@media (prefers-reduced-motion:reduce){*:not(.hero):not(.waves):not(.waves *),*:not(.hero)::before,*::after{animation:none!important;transition:none!important}}

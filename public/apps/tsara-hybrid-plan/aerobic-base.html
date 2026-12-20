@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerobic base plan</title>
+<meta name="claude:search" content="A 12-week aerobic base running plan with four runs a week, built around heart rate zones from a lactate threshold estimate. Pick a week, see its four runs side by side with distance, heart rate target and notes, and tick them off as you finish. Clean fintech-style design with a colourful gradient hero, a weekly volume bar chart, a zone scale and a before-and-after benchmark log. Also known as a running training plan, base building program or zone 2 schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="stylesheet" href="/apps/tsara-hybrid-plan/css/style.css">
+<script src="/apps/tsara-hybrid-plan/js/tailwind-config.js"></script>
+<script>
+Object.assign(tailwind.config.theme.extend.colors,{bg:'var(--bg)',ink:'var(--ink)',sub:'var(--sub)',soft:'var(--soft)',line:'var(--line)',card:'var(--card)',acc:'#ff007f',acc2:'var(--acc2)',ok:'#00b37e'});
+tailwind.config.theme.extend.boxShadow.stripe='0 30px 60px -12px rgba(255,0,127,.25),0 18px 36px -18px rgba(0,0,0,.6)';
+</script>
+<link rel="stylesheet" href="/apps/tsara-hybrid-plan/css/aerobic-base.css">
+</head>
+<body class="custom-scrollbar m-0 bg-bg text-ink font-sans text-base leading-relaxed overflow-x-clip">
+
+<header class="hero relative isolate pt-12 pb-8 md:pt-20 md:pb-14">
+  <div class="waves" aria-hidden="true"><svg viewBox="0 24 150 28" preserveAspectRatio="none"><defs><path id="gw" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs><use href="#gw" x="48" y="0"/><use href="#gw" x="48" y="3"/><use href="#gw" x="48" y="5"/><use href="#gw" x="48" y="7"/></svg></div>
+  <div class="mx-auto max-w-6xl px-4 sm:px-[5vw] grid gap-8 md:gap-14 items-center md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+    <div class="text-white">
+      <h1 class="text-[34px] md:text-[52px] font-bold leading-[1.05] tracking-tight">12 weeks of aerobic base</h1>
+      <p class="mt-3.5 text-[17px] max-w-[40ch] opacity-95">Four runs a week, almost all in Zone 2, from 23 km up to a 33 km peak, long runs capped at 9 km, with lighter weeks 4, 8 and 12.</p>
+      <div class="flex flex-wrap gap-2 mt-5 text-sm font-medium">
+        <span class="rounded-full border border-white/35 bg-white/20 px-3 py-1.5">LTHR 196 bpm</span>
+        <span class="rounded-full border border-white/35 bg-white/20 px-3 py-1.5">LT pace 6:19 /km</span>
+        <span class="rounded-full border border-white/35 bg-white/20 px-3 py-1.5">LT power 259 W</span>
+        <span class="rounded-full border border-white/35 bg-white/20 px-3 py-1.5">Zone 2: 153–171</span>
+      </div>
+    </div>
+    <div class="bg-card rounded-2xl p-4 md:p-7 shadow-stripe">
+      <h3 class="text-[15px] font-semibold text-sub">Weekly volume</h3>
+      <div class="flex flex-wrap gap-x-7 gap-y-3 mt-1.5 mb-4">
+        <div><b id="kmDone" class="block text-2xl md:text-3xl tracking-tight">0</b><small class="text-sub text-[13px]">of 326 km done</small></div>
+        <div><b id="runsDone" class="block text-2xl md:text-3xl tracking-tight">0</b><small class="text-sub text-[13px]">of 48 runs</small></div>
+        <div><b id="pct" class="block text-2xl md:text-3xl tracking-tight">0%</b><small class="text-sub text-[13px]">complete</small></div>
+      </div>
+      <div id="bars" class="grid grid-cols-12 gap-1.5 items-end h-[180px]" role="group" aria-label="Choose a week"></div>
+      <div class="flex flex-wrap gap-4 mt-3 text-[13px] text-sub">
+        <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-acc"></i>Done</span>
+        <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-acc2"></i>Planned</span>
+        <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm dl"></i>Lighter week</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="week" class="py-10 md:py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-[5vw]">
+    <div class="flex flex-wrap justify-between items-end gap-4">
+      <div>
+        <h2 id="wTitle" class="text-[26px] md:text-4xl font-bold tracking-tight leading-tight">Week 1</h2>
+        <div id="wMeta" class="text-sub mt-1.5"></div>
+      </div>
+      <label for="startDate" class="flex flex-col gap-1 text-sm text-sub">Week 1 starts (optional, adds dates)
+        <input type="date" id="startDate" class="h-11 rounded-lg border border-line bg-card px-3 text-base text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-acc">
+      </label>
+    </div>
+    <div id="chips" class="flex gap-2 my-5 pb-1 overflow-x-auto snap-x snap-mandatory" role="group" aria-label="Weeks"></div>
+    <div class="overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0">
+      <div id="cards" class="grid grid-cols-4 gap-3 md:gap-4 min-w-[680px]"></div>
+    </div>
+  </div>
+</section>
+
+<section id="zones" class="bg-soft py-10 md:py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-[5vw]">
+    <h2 class="text-[26px] md:text-4xl font-bold tracking-tight leading-tight">Heart rate decides the effort</h2>
+    <p class="text-sub max-w-[62ch] mt-2.5">Zones use your Garmin %LTHR split with a threshold of 196 bpm. Pace and power are rough guides only; if the HR feels harder than chatting pace, trust how it feels and slow down.</p>
+    <div class="grid gap-8 md:gap-14 mt-6 items-start md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <div>
+        <div id="zlist"></div>
+        <div class="flex justify-between ml-[54px] text-xs text-sub"><span>140</span><span>160</span><span>180</span><span>200 bpm</span></div>
+      </div>
+      <div class="bg-card border border-line rounded-2xl px-5 py-2 divide-y divide-line text-[15px]">
+        <div class="flex justify-between gap-3 py-2.5"><span class="text-sub">Lactate threshold HR</span><b class="text-right">196 bpm</b></div>
+        <div class="flex justify-between gap-3 py-2.5"><span class="text-sub">Lactate threshold pace</span><b class="text-right">6:19 /km</b></div>
+        <div class="flex justify-between gap-3 py-2.5"><span class="text-sub">Lactate threshold power</span><b class="text-right">259 W · 3.84 W/kg</b></div>
+        <div class="flex justify-between gap-3 py-2.5"><span class="text-sub">Easy pace (guide)</span><b class="text-right">~7:20–8:00 /km</b></div>
+        <div class="flex justify-between gap-3 py-2.5"><span class="text-sub">Easy power (guide)</span><b class="text-right">~190–215 W</b></div>
+        <div class="flex justify-between gap-3 py-2.5"><span class="text-sub">Steady power (guide)</span><b class="text-right">~225–235 W</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="benchmark" class="py-10 md:py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-[5vw]">
+    <h2 class="text-[26px] md:text-4xl font-bold tracking-tight leading-tight">Same heart rate, faster pace</h2>
+    <p class="text-sub max-w-[62ch] mt-2.5">Week 1 and week 12 Saturday: 1 km warm-up, then 5 km held at 160–165 bpm. Log the average pace of the 5 km. A faster pace at the same HR is your aerobic gain.</p>
+    <div class="grid gap-4 mt-6 grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))]">
+      <label for="b1" class="flex flex-col gap-1.5 text-sm text-sub font-medium">Week 1 pace (min:sec /km)
+        <input id="b1" inputmode="numeric" placeholder="7:45" autocomplete="off" class="h-12 rounded-lg border border-line bg-card px-3.5 text-lg font-semibold text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-acc"></label>
+      <label for="b12" class="flex flex-col gap-1.5 text-sm text-sub font-medium">Week 12 pace (min:sec /km)
+        <input id="b12" inputmode="numeric" placeholder="7:20" autocomplete="off" class="h-12 rounded-lg border border-line bg-card px-3.5 text-lg font-semibold text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-acc"></label>
+      <div class="bg-acc text-white rounded-2xl py-4 px-5 flex flex-col justify-center">
+        <b id="gain" class="text-[28px] leading-tight tracking-tight">–</b><span id="gainSub" class="text-sm opacity-90">Enter both paces</span>
+      </div>
+    </div>
+    <div class="grid gap-6 mt-10 pt-8 border-t border-line grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))]">
+      <div><h3 class="text-[17px] font-semibold mb-1.5">Cap easy runs at 171</h3><p class="text-sub text-[15px]">Walk briefly if HR drifts over, especially late in long runs or in heat.</p></div>
+      <div><h3 class="text-[17px] font-semibold mb-1.5">Strides on flat ground</h3><p class="text-sub text-[15px]">About 20 s smooth and fast, full walk-back recovery. No hills or downhills.</p></div>
+      <div><h3 class="text-[17px] font-semibold mb-1.5">Steady is not tempo</h3><p class="text-sub text-[15px]">Weeks 7–11, 172–178 bpm. Comfortably hard, never above 178. Keep it spaced from heavy strength days.</p></div>
+      <div><h3 class="text-[17px] font-semibold mb-1.5">Respect the light weeks</h3><p class="text-sub text-[15px]">Weeks 4, 8 and 12 drop volume on purpose. That's where the fitness sets in.</p></div>
+    </div>
+  </div>
+</section>
+<footer class="py-7 pb-10 text-sub text-[13px] border-t border-line"><div class="mx-auto max-w-6xl px-4 sm:px-[5vw]">Thresholds from a Garmin estimate. Ticks and paces are saved in this browser only.</div></footer>
+
+<script>
+{
+const P=['Foundation','Foundation','Foundation','Lighter week','Build','Build','Build','Lighter week','Extend','Extend','Extend (peak)','Lighter week + retest'];
+const E='153–171',ST='Easy 153–171 · steady 172–178',BM='160–165';
+const S=[
+[1,'Tue','Easy',5,E,'Conversational. Slow down or walk briefly if HR passes 171.'],[1,'Thu','Easy',5,E,'Same as Tuesday. Relaxed, no pace targets.'],[1,'Sat','Benchmark',6,BM,'1 km warm-up, then 5 km held at 160–165 bpm. Log the average pace below.'],[1,'Sun','Long easy',7,E,'Easy the whole way.'],
+[2,'Tue','Easy',5,E,'Conversational.'],[2,'Thu','Easy + strides',5,E,'After the easy km: 4 × 20 s strides on flat ground, full walk-back recovery.'],[2,'Sat','Easy',6,E,'Conversational.'],[2,'Sun','Long easy',8,E,'Easy the whole way.'],
+[3,'Tue','Easy',6,E,'Conversational.'],[3,'Thu','Easy + strides',6,E,'6 × 20 s strides, flat, full recovery.'],[3,'Sat','Easy',5,E,'Conversational.'],[3,'Sun','Long easy',9,E,'Easy the whole way.'],
+[4,'Tue','Easy',5,E,'Lighter week: let weeks 1–3 sink in.'],[4,'Thu','Easy + strides',5,E,'4 × 20 s strides.'],[4,'Sat','Easy',5,E,'Lighter week.'],[4,'Sun','Long easy',6,E,'Shorter long run.'],
+[5,'Tue','Easy',6,E,'Conversational.'],[5,'Thu','Easy + strides',6,E,'6 × 20 s strides.'],[5,'Sat','Easy',6,E,'Conversational.'],[5,'Sun','Long easy',9,E,'Easy the whole way.'],
+[6,'Tue','Easy',6,E,'Conversational.'],[6,'Thu','Easy + strides',7,E,'6 × 20 s strides.'],[6,'Sat','Easy',7,E,'Conversational.'],[6,'Sun','Long easy',9,E,'Easy the whole way.'],
+[7,'Tue','Easy',7,E,'Conversational.'],[7,'Thu','Steady',7,ST,'2 × 8 min steady, 3 min easy between. Rest of the run easy.'],[7,'Sat','Easy',7,E,'Conversational.'],[7,'Sun','Long easy',9,E,'Easy the whole way.'],
+[8,'Tue','Easy',5,E,'Lighter week.'],[8,'Thu','Easy + strides',6,E,'6 × 20 s strides.'],[8,'Sat','Easy',5,E,'Lighter week.'],[8,'Sun','Long easy',8,E,'Shorter long run.'],
+[9,'Tue','Easy',8,E,'Conversational.'],[9,'Thu','Steady',7,ST,'3 × 8 min steady, 3 min easy between.'],[9,'Sat','Easy',8,E,'Conversational.'],[9,'Sun','Long easy',9,E,'Easy the whole way.'],
+[10,'Tue','Easy',8,E,'Conversational.'],[10,'Thu','Steady',8,ST,'2 × 12 min steady, 3 min easy between.'],[10,'Sat','Easy',8,E,'Conversational.'],[10,'Sun','Long easy',9,E,'Easy the whole way.'],
+[11,'Tue','Easy',8,E,'Conversational.'],[11,'Thu','Steady',8,ST,'20 min continuous steady, easy before and after.'],[11,'Sat','Easy',8,E,'Conversational.'],[11,'Sun','Long easy',9,E,'Easy the whole way.'],
+[12,'Tue','Easy',5,E,'Absorb week before the retest.'],[12,'Thu','Easy + strides',5,E,'6 × 20 s strides.'],[12,'Sat','Benchmark',6,BM,'Repeat the week 1 test and log the pace below.'],[12,'Sun','Long easy',8,E,'Easy. Then check Garmin for a new threshold estimate.']
+].map(([w,d,t,km,hr,n])=>({w,d,t,km,hr,n,id:w+'-'+d}));
+const DL=[4,8,12],OFF={Tue:1,Thu:3,Sat:5,Sun:6},MAX=33,TOTAL=326;
+const Z=[['Z1',140,153,'<153','#8792a2','Warm-up, cool-down, walk breaks'],['Z2',153,171,'153–171','#ff007f','All easy and long runs'],['Z3',172,182,'172–182','#a78bfa','Steady reps, weeks 7–11; cap at 178'],['Z4',184,196,'184–196','#ff9a52','Not used in this block'],['Z5',196,200,'>196','#c2410c','Strides only, too short for HR to matter']];
+const $=i=>document.getElementById(i);
+const KEY='aerobic-base-v1';
+let st={done:{},week:1,start:'',b1:'',b12:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const wk=w=>S.filter(s=>s.w===w);
+const sum=a=>a.reduce((x,s)=>x+s.km,0);
+const doneKm=a=>sum(a.filter(s=>st.done[s.id]));
+const monday=()=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(st.start))return null;const[y,m,d]=st.start.split('-').map(Number);const t=new Date(y,m-1,d);t.setDate(t.getDate()-((t.getDay()+6)%7));return t};
+const dateOf=s=>{const m=monday();if(!m)return '';const t=new Date(m);t.setDate(t.getDate()+(s.w-1)*7+OFF[s.d]);return t.toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+const FOCUS='focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-acc focus-visible:outline-offset-2';
+function chart(){
+  $('bars').innerHTML=Array.from({length:12},(_,i)=>{const w=i+1,a=wk(w),p=sum(a),d=doneKm(a),on=st.week===w;
+    return `<button class="flex flex-col justify-end items-center h-full gap-1 cursor-pointer rounded ${FOCUS}" aria-pressed="${on}" data-w="${w}" aria-label="Week ${w}, ${p} km"><em class="not-italic text-xs font-semibold">${p}</em><span class="relative w-full overflow-hidden rounded-t-md rounded-b-sm bg-acc2 ${DL.includes(w)?'dl':''} ${on?'ring-2 ring-ink':''}" style="height:${p/MAX*80}%"><u class="absolute inset-x-0 bottom-0 bg-acc" style="height:${d/p*100}%"></u></span><i class="not-italic text-[11px] text-sub">${w}</i></button>`}).join('');
+  const k=doneKm(S),r=S.filter(s=>st.done[s.id]).length;
+  $('kmDone').textContent=k;$('runsDone').textContent=r;$('pct').textContent=Math.round(k/TOTAL*100)+'%';
+}
+function week(){
+  const w=st.week,a=wk(w);
+  $('wTitle').textContent='Week '+w;
+  $('wMeta').textContent=`${P[w-1]} · ${sum(a)} km planned · ${doneKm(a)} km done`;
+  $('chips').innerHTML=Array.from({length:12},(_,i)=>{const n=i+1,full=wk(n).every(s=>st.done[s.id]),on=n===w;
+    return `<button class="flex-none snap-start min-w-[52px] h-11 px-3.5 rounded-full border font-semibold cursor-pointer ${FOCUS} ${on?'bg-acc border-acc text-white':'bg-card '+(full?'border-ok':'border-line')}" aria-pressed="${on}" data-w="${n}">W${n}</button>`}).join('');
+  $('cards').innerHTML=a.map(s=>{const d=!!st.done[s.id],dt=dateOf(s);
+    return `<article class="flex flex-col gap-2.5 rounded-2xl border p-4 ${d?'border-ok':'border-line'} bg-soft"><div class="text-sm font-medium text-sub">${s.d}${dt?' · '+dt:''}</div><h3 class="text-lg font-semibold leading-tight">${s.t}</h3><div class="text-[34px] font-bold tracking-tighter leading-none">${s.km}<small class="text-[15px] font-medium text-sub ml-1">km</small></div><span class="self-start rounded-full bg-acc2 px-2.5 py-1 text-[13px] font-semibold">${s.hr} bpm</span><p class="m-0 flex-1 text-sub text-[15px]">${s.n}</p><button class="tick h-11 rounded-lg border font-semibold cursor-pointer ${FOCUS} ${d?'bg-ok border-ok text-white':'bg-card border-line'}" data-id="${s.id}" aria-pressed="${d}">${d?'Done ✓':'Mark as done'}</button></article>`}).join('');
+  $('chips').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function zones(){
+  $('zlist').innerHTML=Z.map(([n,a,b,t,c,u])=>`<div class="grid grid-cols-[44px_minmax(0,1fr)] gap-x-2.5 items-center mb-3.5"><b class="text-[15px]">${n}</b><div class="relative h-10 rounded-lg bg-bg border border-line"><span class="absolute inset-y-0 flex items-center px-2.5 rounded-[7px] text-[13px] font-semibold text-white whitespace-nowrap" style="left:${(a-140)/60*100}%;width:${Math.max((b-a)/60*100,9)}%;background:${c}">${t}</span></div><span class="col-start-2 text-sm text-sub mt-1">${u}</span></div>`).join('');
+}
+const secs=v=>{const m=/^\s*(\d{1,2})[:.](\d{2})\s*$/.exec(v||'');return m&&+m[2]<60?(+m[1])*60+(+m[2]):null};
+function gain(){
+  const a=secs(st.b1),b=secs(st.b12);
+  if(a==null||b==null){$('gain').textContent='–';$('gainSub').textContent='Enter both paces as min:sec';return}
+  const d=a-b;$('gain').textContent=d===0?'No change':`${Math.abs(d)} s/km ${d>0?'faster':'slower'}`;
+  $('gainSub').textContent=d>0?'Same heart rate, quicker pace':'Same heart rate, compare conditions (heat, sleep, route)';
+}
+function all(){chart();week();gain();save()}
+function setWeekFromDate(){const m=monday();if(!m)return;const n=new Date();const t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const w=Math.floor((t-m)/864e5/7)+1;if(w>=1&&w<=12)st.week=w}
+function start(d){
+  if(d&&d.done)st=Object.assign(st,d);
+  $('startDate').value=st.start;$('b1').value=st.b1;$('b12').value=st.b12;
+  zones();all();
+  window.claude?.hot?.snapshot?.(()=>st);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-w]');if(b){st.week=+b.dataset.w;all();if(b.closest('#bars'))$('week').scrollIntoView({behavior:'smooth'});return}
+  const t=e.target.closest('.tick');if(t){const id=t.dataset.id;if(st.done[id])delete st.done[id];else st.done[id]=true;all()}
+});
+$('startDate').addEventListener('change',e=>{st.start=e.target.value;setWeekFromDate();all()});
+$('b1').addEventListener('input',e=>{st.b1=e.target.value;gain();save()});
+$('b12').addEventListener('input',e=>{st.b12=e.target.value;gain();save()});
+addEventListener('claude:export',e=>e.detail.setRows('#cards',S.map(s=>({Week:s.w,Phase:P[s.w-1],Day:s.d,Session:s.t,Km:s.km,'Target HR':s.hr,Notes:s.n,Done:st.done[s.id]?'Yes':'No'}))));
+const h=window.claude?.hot;
+if(h?.ready)h.ready(start);else start(h?.data??null);
+}
+</script>
+</body>
+</html>

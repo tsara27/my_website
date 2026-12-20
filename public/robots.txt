@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Apps: keep out of search results
+Disallow: /apps/tsara-training-plan/
+Disallow: /apps/tsara-hybrid-plan/
+Disallow: /apps/tsara-vigor/
+Disallow: /apps/run-it/
+Disallow: /apps/upa-tilawah/
+
+Sitemap: https://example.com/sitemap.xml

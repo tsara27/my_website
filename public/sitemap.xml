@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://example.com/</loc>
+  </url>
+  <url>
+    <loc>https://example.com/blog</loc>
+  </url>
+  <url>
+    <loc>https://example.com/blog/defx-file-explorer-for-neovim</loc>
+    <lastmod>2020-02-08</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/blog/how-to-get-particular-objects-in-array</loc>
+    <lastmod>2014-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/blog/how-to-sum-numbers-in-array</loc>
+    <lastmod>2014-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/blog/the-lessons-that-arrive-on-the-right-time</loc>
+    <lastmod>2026-09-23</lastmod>
+  </url>
+  <url>
+    <loc>https://example.com/blog/what-i-learned-from-my-journey-for-better-health</loc>
+    <lastmod>2020-02-08</lastmod>
+  </url>
+</urlset>
