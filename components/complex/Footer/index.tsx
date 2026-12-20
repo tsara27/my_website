@@ -2,6 +2,11 @@ import Link from "next/link";
 import cn from "classnames";
 import { navLinks } from "../../../lib/useNavLinks";
 
+// Static pages served from /public, so they need a plain anchor instead of next/link
+const staticLinks = [
+  { href: "/apps/tsara-hybrid-plan/index.html", label: "My Workout Program" },
+];
+
 const Footer = () => {
   return (
     <footer className="footer border border-iron bg-hint-of-red">
@@ -33,6 +38,15 @@ const Footer = () => {
             >
               {label}
             </Link>
+          ))}
+          {staticLinks.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              className="block hover:underline text-dove-gray mb-2 mt-6 px-8"
+            >
+              {label}
+            </a>
           ))}
         </div>
         <div className="connect-with-me-wrapper sm:basis-full md:basis-1/3">
