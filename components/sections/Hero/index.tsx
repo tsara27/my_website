@@ -15,7 +15,14 @@ function Hero() {
           </p>
           <p className="mb-3">
             If you need someone to help you building or maintaining your
-            product, please get in touch with me and let's talk!
+            product, please get in touch with me and{" "}
+            <a
+              href="mailto:tsara.tf@gmail.com?Subject=Hello%20Tsara!"
+              className="underline hover:no-underline hover:text-candy-pink"
+            >
+              let&apos;s talk
+            </a>
+            !
           </p>
         </div>
         <LetsTalkButton />
