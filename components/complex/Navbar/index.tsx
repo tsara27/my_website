@@ -1,16 +1,9 @@
 import Link from "next/link";
-import { useRouter } from "next/router";
 import cn from "classnames";
-
-const links = [
-  { href: "/", label: "About Me" },
-  { href: "/blog", label: "Blog" },
-  { href: "/resume", label: "Resume" },
-];
+import { useNavLinks } from "../../../lib/useNavLinks";
 
 function Navbar() {
-  // Route pattern, e.g. "/blog/[slug]", so query strings and hashes don't matter
-  const { pathname } = useRouter();
+  const links = useNavLinks();
 
   return (
     <header className="sm:container mx-auto py-7">
@@ -21,22 +14,16 @@ function Navbar() {
           </Link>
         </div>
         <div className="nav-links flex gap-x-5 font-display text-xl tracking-0">
-          {links.map(({ href, label }) => {
-            const isCurrentPage = pathname === href;
-            // Blog posts also highlight "Blog"
-            const isActive = isCurrentPage || pathname.startsWith(`${href}/`);
-
-            return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={isCurrentPage ? "page" : isActive ? "true" : undefined}
-                className={cn(isActive ? "text-black" : "text-gray")}
-              >
-                {label}
-              </Link>
-            );
-          })}
+          {links.map(({ href, label, isActive, ariaCurrent }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={ariaCurrent}
+              className={cn(isActive ? "text-black" : "text-gray")}
+            >
+              {label}
+            </Link>
+          ))}
         </div>
       </nav>
     </header>

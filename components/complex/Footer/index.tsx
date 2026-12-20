@@ -1,4 +1,6 @@
 import Link from "next/link";
+import cn from "classnames";
+import { navLinks } from "../../../lib/useNavLinks";
 
 const Footer = () => {
   return (
@@ -20,12 +22,18 @@ const Footer = () => {
           <h2 className="font-display text-gray xs:text-3xl sm:text-4xl md:text-5xl mb-2 mt-12 pl-8">
             Quick Links
           </h2>
-          <Link
-            href="/blog"
-            className="block hover:underline text-dove-gray mb-2 mt-12 px-8"
-          >
-            Blog
-          </Link>
+          {navLinks.map(({ href, label }, index) => (
+            <Link
+              key={href}
+              href={href}
+              className={cn(
+                "block hover:underline text-dove-gray mb-2 px-8",
+                index === 0 ? "mt-12" : "mt-6"
+              )}
+            >
+              {label}
+            </Link>
+          ))}
         </div>
         <div className="connect-with-me-wrapper sm:basis-full md:basis-1/3">
           <h2 className="font-display text-gray xs:text-3xl sm:text-4xl md:text-5xl mb-2 mt-12 pl-8">
