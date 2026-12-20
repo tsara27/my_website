@@ -22,7 +22,7 @@ function Experiences({ experiences }: Props) {
             <h3 className="font-display text-gray text-2xl tracking-tighter print:text-lg">
               {experience.company}
             </h3>
-            <p className="font-regular text-dove-gray shrink-0 print:text-xs">
+            <p className="font-regular font-semibold text-md text-dove-gray shrink-0 print:text-xs">
               {experience.period} ({experience.location})
             </p>
           </div>
