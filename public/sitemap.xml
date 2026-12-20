@@ -7,6 +7,9 @@
     <loc>https://example.com/blog</loc>
   </url>
   <url>
+    <loc>https://example.com/resume</loc>
+  </url>
+  <url>
     <loc>https://example.com/blog/defx-file-explorer-for-neovim</loc>
     <lastmod>2020-02-08</lastmod>
   </url>

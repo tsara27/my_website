@@ -32,7 +32,9 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    /* Colour fades are fine with reduced motion; anything that moves is instant */
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, opacity, box-shadow, filter !important;
     scroll-behavior: auto !important;
   }
 }

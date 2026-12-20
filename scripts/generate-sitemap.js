@@ -10,7 +10,7 @@ const root = path.join(__dirname, "..");
 // Keep in sync with Disallow rules in public/robots.txt
 const EXCLUDED_APPS = ["tsara-training-plan", "tsara-hybrid-plan", "tsara-vigor", "run-it", "upa-tilawah"];
 
-const urls = [{ loc: "/" }, { loc: "/blog" }];
+const urls = [{ loc: "/" }, { loc: "/blog" }, { loc: "/resume" }];
 
 const postsDir = path.join(root, "_posts");
 for (const file of fs.readdirSync(postsDir).filter((f) => f.endsWith(".md"))) {

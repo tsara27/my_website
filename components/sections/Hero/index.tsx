@@ -10,7 +10,7 @@ function Hero() {
         </h1>
         <div className="font-regular font-normal border-l-4 pl-6 border-candy-pink text-xl opacity-30">
           <p className="mb-3">
-            I am software engineer with more than 7 years experience. I have
+            I am a software engineer with 12+ years of experience. I have
             contributed / developed various web applications and RESTful APIs.{" "}
           </p>
           <p className="mb-3">

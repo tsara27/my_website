@@ -1,0 +1,57 @@
+{
+  "name": "Tsara Fatma Larasati S",
+  "roles": ["Software Engineer", "AI Engineer", "Ruby on Rails Engineer"],
+  "about": "Software engineer with 12+ years of experience building web applications and RESTful APIs with Ruby on Rails. Passionate about Test-Driven Development, clean architecture, and code that is easy to read and maintain. Using AI tools like Claude to ship faster without sacrificing quality.",
+  "location": "Bandung, Indonesia (UTC+7)",
+  "links": [
+    { "label": "linkedin.com/in/tsarasudrajat", "url": "https://www.linkedin.com/in/tsarasudrajat/" },
+    { "label": "github.com/tsara27", "url": "https://github.com/tsara27" },
+    { "label": "tsarafatma.com", "url": "https://tsarafatma.com" }
+  ],
+  "experiences": [
+    {
+      "company": "Easyship",
+      "role": "Backend Engineer",
+      "period": "September 2022 – June 2026",
+      "location": "Remote",
+      "highlights": [
+        "Designed and shipped new Public API versions that simplified integrations: shipments can now be created from saved product IDs and address IDs (origin, destination and return) instead of passing full item and address details on every request.",
+        "Built new API capabilities: batch requests, QR-code shipment creation, address validation, an HS code lookup endpoint, and tracking for shipments created outside Easyship.",
+        "Worked on API usage monetization: presented the feature to the engineering org and helped migrate usage tracking from company level to store level.",
+        "Built request-gating middleware that blocks API calls when the account balance is zero, the usage quota is reached, or the feature isn’t enabled for the API key.",
+        "Built the backend API for the new Connect page and helped shape the decision to release it in phases to reduce rollout risk.",
+        "Owned the client-facing changelog for every Public API change, and helped migrate the API specs to rswag so OpenAPI documentation is generated directly from tested specs."
+      ]
+    },
+    {
+      "company": "Sweet Rush",
+      "role": "Senior Ruby on Rails Developer",
+      "period": "February 2020 – January 2021",
+      "location": "Remote",
+      "highlights": [
+        "Built internal tools supporting business operations, reviewed team PRs, and maintained the RSpec suite."
+      ]
+    },
+    {
+      "company": "Freelance",
+      "role": "Full Stack Ruby on Rails Developer",
+      "period": "2014 – Present",
+      "location": "Remote",
+      "highlights": [
+        "Develop various RESTful APIs and web applications (CRM, SaaS, admin dashboard) using Ruby or Ruby on Rails."
+      ]
+    }
+  ],
+  "skills": [
+    "Ruby",
+    "Ruby on Rails",
+    "HTML",
+    "CSS",
+    "Relational Database",
+    "JavaScript",
+    "jQuery",
+    "NoSQL",
+    "TDD"
+  ],
+  "tools": ["Claude AI", "VSCode", "Notion", "RuboCop Code Analyzer", "GitHub CI/CD"]
+}
